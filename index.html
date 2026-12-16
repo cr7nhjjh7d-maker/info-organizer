@@ -1,0 +1,3230 @@
+<!doctype html>
+<html lang="ko" data-theme="dark" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0F131D">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>정보 압축 클리퍼</title>
+<meta name="description" content="긴 공고·계약서를 3줄 핵심·할 일·함정으로 쪼개고, A vs B 비교 보드와 3초 링크·메모 클리퍼까지 한 화면에. 4개국어, 로그인·서버 없음.">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="정보 압축">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Info Clipper">
+<meta property="og:title" content="정보 압축 클리퍼 — 3줄 압축·A vs B 비교·3초 클리퍼">
+<meta property="og:description" content="긴 공고·계약서를 핵심 3줄·할 일·함정으로 쪼개고, A vs B 비교 보드와 3초 링크·메모 클리퍼까지. 4개국어 · 로그인 없음.">
+<meta property="og:url" content="https://cr7nhjjh7d-maker.github.io/info-organizer/">
+<meta property="og:image" content="https://cr7nhjjh7d-maker.github.io/info-organizer/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="정보 압축 클리퍼 — 3줄 압축·A vs B 비교·3초 클리퍼">
+<meta name="twitter:image" content="https://cr7nhjjh7d-maker.github.io/info-organizer/og-image.png">
+
+<script>
+(function(){try{var t=localStorage.getItem('io.theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('io.lang');if(l==='en'||l==='ja'||l==='zh'||l==='ko'){document.documentElement.lang=l;}}catch(e){}})();
+</script>
+<style>/* 정보 압축 클리퍼 — 편집 데스크(종이 카드 + 형광펜) 테마 */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; max-width: 100%; }
+
+:root {
+  --paper: #F3EEE3;
+  --paper2: #EAE3D3;
+  --panel: #FFFDF8;
+  --panel2: #F6F0E3;
+  --ink: #1C2333;
+  --ink2: #5A6274;
+  --ink3: #8A8F9E;
+  --line: #DFD5C1;
+  --line2: #ECE5D6;
+  --hl: #FFD84D;
+  --hl-soft: rgba(255, 216, 77, .36);
+  --btn: #1C2333;
+  --btn-ink: #FFFDF8;
+  --blue: #2F6FED;
+  --blue-soft: rgba(47, 111, 237, .12);
+  --teal: #0E8C7C;
+  --teal-soft: rgba(14, 140, 124, .14);
+  --red: #D64545;
+  --red-soft: rgba(214, 69, 69, .10);
+  --amber: #C97F00;
+  --amber-soft: rgba(245, 158, 11, .16);
+  --green: #0F9D6A;
+  --green-soft: rgba(15, 157, 106, .13);
+  --purple: #7C5CE0;
+  --cat-todo: #E59A1B;
+  --cat-money: #12A574;
+  --cat-study: #3B7BF0;
+  --cat-etc: #8B96AB;
+  --opt0: #2F6FED;
+  --opt1: #0E8C7C;
+  --opt2: #C97F00;
+  --opt3: #7C5CE0;
+  --viz-track: #E7DECC;
+  --viz-card: #FBF7EE;
+  --viz-line: #D9CFBA;
+  --viz-win: rgba(255, 216, 77, .30);
+  --shadow: 0 1px 0 rgba(28, 35, 51, .04), 0 10px 24px -18px rgba(28, 35, 51, .40);
+  --radius: 18px;
+  --font-read: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI', Roboto, 'Noto Sans CJK KR', 'Hiragino Sans', 'Microsoft YaHei', sans-serif;
+  --font-disp: 'Jua', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI', Roboto, 'Noto Sans CJK KR', 'Hiragino Sans', 'Microsoft YaHei', sans-serif;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #0F131D;
+  --paper2: #0A0D15;
+  --panel: #171D2B;
+  --panel2: #1D2537;
+  --ink: #EEF2FA;
+  --ink2: #9FA9BE;
+  --ink3: #79839A;
+  --line: #2B3549;
+  --line2: #232C3F;
+  --hl: #FFD84D;
+  --hl-soft: rgba(255, 216, 77, .24);
+  --btn: #FFD84D;
+  --btn-ink: #1B1500;
+  --blue: #7AA7FF;
+  --blue-soft: rgba(122, 167, 255, .16);
+  --teal: #4FD1BC;
+  --teal-soft: rgba(79, 209, 188, .15);
+  --red: #FF8A8A;
+  --red-soft: rgba(255, 120, 120, .14);
+  --amber: #FFC24B;
+  --amber-soft: rgba(255, 194, 75, .15);
+  --green: #4ADE9E;
+  --green-soft: rgba(74, 222, 158, .14);
+  --purple: #B79CFF;
+  --cat-todo: #FFB547;
+  --cat-money: #3ED6A2;
+  --cat-study: #7AA7FF;
+  --cat-etc: #8B96AB;
+  --opt0: #7AA7FF;
+  --opt1: #4FD1BC;
+  --opt2: #FFC24B;
+  --opt3: #B79CFF;
+  --viz-track: #263047;
+  --viz-card: #131927;
+  --viz-line: #33405A;
+  --viz-win: rgba(255, 216, 77, .14);
+  --shadow: 0 1px 0 rgba(0, 0, 0, .25), 0 14px 30px -20px rgba(0, 0, 0, .85);
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-read);
+  color: var(--ink);
+  background:
+    radial-gradient(900px 380px at 100% -40px, var(--hl-soft), transparent 68%),
+    radial-gradient(700px 420px at -10% 18%, var(--blue-soft), transparent 70%),
+    var(--paper);
+  background-attachment: fixed;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, select, textarea { font-family: inherit; }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.app {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 14px calc(30px + env(safe-area-inset-bottom));
+}
+
+/* ---------- 상단 ---------- */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(12px + env(safe-area-inset-top)) 2px 8px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.logo {
+  flex: 0 0 42px; width: 42px; height: 42px; border-radius: 13px;
+  background: linear-gradient(150deg, #1F2A44, #101627);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 16px -8px rgba(16, 22, 39, .8);
+}
+.logo svg { width: 30px; height: 30px; display: block; }
+.brandtx { min-width: 0; }
+.appname { font-family: var(--font-disp); font-weight: 400; font-size: 21px; line-height: 1.15; margin: 0; letter-spacing: .01em; }
+.tagline { font-size: 11.5px; color: var(--ink2); margin: 2px 0 0; font-weight: 600; letter-spacing: .01em; }
+.topacts { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.langbtn { font-size: 12.5px; font-weight: 800; padding: 0 11px; min-width: 56px; gap: 4px; }
+.langbtn svg { width: 10px; height: 10px; }
+.iconbtn {
+  min-width: 44px; min-height: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 14px; border: 1.5px solid var(--line);
+  background: var(--panel); color: var(--ink);
+  font-size: 17px; line-height: 1; cursor: pointer; padding: 0;
+}
+.iconbtn:active { transform: translateY(1px); }
+
+/* ---------- 탭 ---------- */
+.tabs {
+  position: sticky; top: 0; z-index: 40;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  padding: 8px 0 10px;
+  margin: 0 -2px;
+  background: linear-gradient(var(--paper) 74%, transparent);
+}
+.tab {
+  min-height: 52px; min-width: 0;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 4px 6px;
+  border-radius: 16px; border: 1.5px solid var(--line);
+  background: var(--panel); color: var(--ink2);
+  font-size: 13.5px; font-weight: 800; line-height: 1.2;
+  cursor: pointer;
+}
+.tab .tico { font-size: 16px; line-height: 1; flex: 0 0 auto; }
+.tab .tlab { min-width: 0; }
+.tab.on {
+  background: var(--btn); color: var(--btn-ink); border-color: var(--btn);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- 공통 카드 ---------- */
+.panel { animation: panelIn .22s ease; }
+@keyframes panelIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.card {
+  background: var(--panel);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  margin-top: 12px;
+}
+.cardhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.h2 {
+  font-family: var(--font-disp); font-weight: 400; font-size: 17px; line-height: 1.25;
+  margin: 0; display: flex; align-items: center; gap: 6px; min-width: 0;
+}
+.h3 { font-size: 12.5px; font-weight: 800; color: var(--ink2); margin: 14px 0 6px; letter-spacing: .02em; }
+.meta { font-size: 12px; color: var(--ink2); font-weight: 600; }
+.note { font-size: 11.5px; line-height: 1.55; color: var(--ink3); margin: 10px 0 0; }
+.pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+  background: var(--hl-soft); color: var(--ink); white-space: nowrap;
+}
+.pill.cnt { background: var(--panel2); color: var(--ink2); }
+
+/* ---------- 예시 칩 ---------- */
+.exrow { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.exlabel { font-size: 11.5px; color: var(--ink2); font-weight: 800; letter-spacing: .02em; }
+.exchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.exchip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 12px;
+  border-radius: 999px; border: 1.5px dashed var(--line);
+  background: var(--panel); color: var(--ink);
+  font-size: 12.5px; font-weight: 800; line-height: 1.15; cursor: pointer;
+  text-align: left;
+}
+.exchip:active { background: var(--panel2); }
+.exchip.plain { border-style: solid; color: var(--ink2); }
+
+/* ---------- 입력 ---------- */
+.ta, .in {
+  width: 100%; display: block;
+  font-size: 16px; color: var(--ink);
+  background: var(--panel2);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 12px;
+  min-height: 46px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ta { resize: vertical; line-height: 1.55; min-height: 112px; }
+.ta::placeholder, .in::placeholder { color: var(--ink3); }
+.ta:focus, .in:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+.inrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.inacts { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 6px 14px;
+  border-radius: 14px; border: 1.5px solid var(--line);
+  background: var(--panel); color: var(--ink);
+  font-size: 14px; font-weight: 800; line-height: 1.2;
+  cursor: pointer; text-align: center; text-decoration: none;
+}
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.btn.ghost { background: transparent; color: var(--ink2); }
+.btn[disabled] { opacity: .42; pointer-events: none; }
+.btn.small { font-size: 12.5px; padding: 4px 11px; min-height: 44px; }
+
+/* ---------- 빈 상태 ---------- */
+.empty { text-align: center; padding: 22px 14px; color: var(--ink2); }
+.empty svg { width: 124px; height: auto; display: block; margin: 0 auto 6px; }
+.empty h3 { font-family: var(--font-disp); font-weight: 400; font-size: 17px; color: var(--ink); margin: 4px 0 4px; }
+.empty p { font-size: 12.5px; line-height: 1.55; margin: 0 auto; max-width: 300px; }
+
+/* ---------- 3줄 압축 결과 ---------- */
+.viz { width: 100%; }
+.viz svg { display: block; width: 100%; height: auto; }
+.sumcard .viz { margin: 4px 0 8px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
+.fchip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 800; line-height: 1.2;
+  padding: 5px 9px; border-radius: 10px;
+  background: var(--blue-soft); color: var(--blue);
+  max-width: 100%; word-break: break-word;
+}
+.fchip.amt { background: var(--amber-soft); color: var(--amber); }
+.sumlines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.sumlines li {
+  display: flex; gap: 9px; align-items: flex-start;
+  background: var(--panel2); border-radius: 14px;
+  padding: 9px 11px; border-left: 4px solid var(--blue);
+}
+.sumlines .num { font-family: var(--font-disp); font-size: 18px; color: var(--blue); line-height: 1.25; flex: 0 0 auto; min-width: 24px; }
+.sumlines .txt { font-size: 14px; line-height: 1.55; font-weight: 650; word-break: break-word; }
+
+mark.mk-d { background: var(--blue-soft); color: var(--blue); border-radius: 4px; padding: 0 2px; font-weight: 800; }
+mark.mk-a { background: var(--amber-soft); color: var(--amber); border-radius: 4px; padding: 0 2px; font-weight: 800; }
+mark.mk-t { background: var(--red-soft); color: var(--red); border-radius: 4px; padding: 0 2px; font-weight: 800; }
+
+.acts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.act { display: flex; gap: 8px; align-items: flex-start; background: var(--panel2); border-radius: 14px; padding: 4px 8px 4px 4px; }
+.chk {
+  flex: 0 0 44px; width: 44px; height: 44px;
+  border-radius: 12px; border: 2px solid var(--line);
+  background: var(--panel); color: transparent;
+  font-size: 18px; font-weight: 900; line-height: 1;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+}
+.chk[aria-checked="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.act .atxt { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.5; font-weight: 600; padding: 10px 0; word-break: break-word; }
+.act.done .atxt { color: var(--ink3); text-decoration: line-through; }
+.mutedbox { font-size: 12.5px; line-height: 1.55; color: var(--ink2); background: var(--panel2); border-radius: 12px; padding: 10px 12px; margin: 0; }
+
+.traps { display: flex; flex-direction: column; gap: 10px; }
+.trap { border-radius: 14px; padding: 10px 12px 11px; background: var(--panel2); border-left: 5px solid var(--amber); }
+.trap.high { background: var(--red-soft); border-left-color: var(--red); }
+.traphead { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; flex-wrap: wrap; }
+.traplevel { font-size: 10.5px; font-weight: 900; letter-spacing: .03em; padding: 2px 7px; border-radius: 999px; background: var(--amber); color: #201700; }
+.trap.high .traplevel { background: var(--red); color: #fff; }
+.trapname { font-size: 13.5px; font-weight: 800; }
+.trapquote { margin: 0 0 5px; font-size: 13px; line-height: 1.55; word-break: break-word; }
+.traptip { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink2); }
+.airow { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.aibtn { width: 100%; min-height: 48px; background: var(--panel); border: 1.5px solid var(--line); color: var(--ink); font-size: 14px; }
+.aibtn .aifull { width: 100%; }
+
+/* ---------- A vs B 비교 ---------- */
+.cmpgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 10px; }
+@media (min-width: 720px) {
+  .cmpgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.optcard {
+  background: var(--panel); border: 1.5px solid var(--line);
+  border-top: 4px solid var(--opt0); border-radius: 16px; padding: 11px; box-shadow: var(--shadow); min-width: 0;
+}
+.optcard.l1 { border-top-color: var(--opt1); }
+.optcard.l2 { border-top-color: var(--opt2); }
+.optcard.l3 { border-top-color: var(--opt3); }
+.opthead { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.letter {
+  flex: 0 0 30px; width: 30px; height: 30px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-disp); font-size: 16px; color: #fff; background: var(--opt0);
+}
+.letter.l1 { background: var(--opt1); }
+.letter.l2 { background: var(--opt2); }
+.letter.l3 { background: var(--opt3); }
+.namein { flex: 1; min-width: 0; font-weight: 700; }
+.delopt { font-size: 13px; color: var(--ink2); }
+.optrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.fld { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; min-width: 0; }
+.flab { font-size: 11px; font-weight: 800; color: var(--ink2); line-height: 1.3; }
+.optcard .in { min-height: 44px; padding: 8px 10px; border-radius: 12px; font-size: 16px; }
+.addopt { width: 100%; margin-top: 10px; border-style: dashed; color: var(--ink2); background: transparent; }
+
+.weights { display: flex; flex-direction: column; gap: 2px; }
+.wrow { display: flex; align-items: center; gap: 10px; min-height: 46px; }
+.wlab { flex: 0 0 auto; min-width: 74px; font-size: 13px; font-weight: 800; }
+.wrow input[type="range"] { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--teal); cursor: pointer; }
+.wval { flex: 0 0 24px; text-align: center; font-family: var(--font-disp); font-size: 18px; color: var(--teal); }
+.wnote { margin: 4px 0 0; font-size: 11.5px; color: var(--amber); font-weight: 700; }
+
+.reccard { background: linear-gradient(160deg, var(--panel) 55%, var(--hl-soft)); }
+.recwin { display: flex; align-items: center; gap: 11px; background: var(--panel2); border-radius: 15px; padding: 11px 12px; margin-bottom: 8px; }
+.recwin .crown { font-size: 26px; line-height: 1; flex: 0 0 auto; }
+.recname { flex: 1; min-width: 0; }
+.rectitle { display: block; font-family: var(--font-disp); font-size: 20px; line-height: 1.25; word-break: break-word; }
+.recscore { display: flex; align-items: baseline; gap: 5px; font-family: var(--font-disp); font-size: 22px; color: var(--teal); margin-top: 2px; }
+.recscore small { font-family: var(--font-read); font-size: 11px; font-weight: 700; color: var(--ink2); }
+.recscore .gap { font-family: var(--font-read); font-size: 11.5px; font-weight: 800; color: var(--ink2); margin-left: 4px; }
+.reason { margin: 6px 0 0; font-size: 14px; line-height: 1.55; font-weight: 700; word-break: break-word; }
+.reason.sub { font-weight: 600; color: var(--ink2); font-size: 13px; }
+.reason:empty { display: none; }
+
+.sens { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sens .stitle { width: 100%; font-size: 11.5px; font-weight: 800; color: var(--ink2); }
+.schip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 800; background: var(--panel2);
+  border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; color: var(--ink);
+  max-width: 100%; word-break: break-word;
+}
+.schip i { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 7px; }
+
+.tblwrap { width: 100%; overflow-x: auto; border-radius: 12px; }
+table.cmptable { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cmptable th, .cmptable td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 4px; font-size: 11.5px; line-height: 1.4;
+  vertical-align: top; text-align: left; word-break: break-word; overflow-wrap: anywhere;
+}
+.cmptable thead th { color: var(--ink2); font-weight: 800; font-size: 11.5px; padding-top: 4px; }
+.cmptable th.rowh { width: 44px; color: var(--ink2); font-weight: 800; font-size: 11px; padding-left: 2px; }
+.cmptable td.total { font-family: var(--font-disp); font-size: 16px; color: var(--ink); }
+.cmptable .win { background: var(--viz-win); }
+.cmptable .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; }
+.cmptable tr:last-child th, .cmptable tr:last-child td { border-bottom: 0; }
+.best { display: inline-block; margin-left: 2px; font-size: 10px; font-weight: 900; color: var(--green); }
+
+/* ---------- 3초 클리퍼 ---------- */
+.clipinput { min-height: 78px; }
+.statcard { display: flex; gap: 14px; align-items: center; }
+.statleft { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; min-width: 82px; }
+.bignum { font-family: var(--font-disp); font-size: 40px; line-height: 1; color: var(--ink); }
+.statlab { font-size: 11px; color: var(--ink2); font-weight: 800; margin-top: 3px; text-align: center; }
+.statright { flex: 1; min-width: 0; }
+.statmeta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--ink2); font-weight: 800; margin-top: 8px; }
+.filterrow {
+  display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 4px; margin: 0 -2px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.filterrow::-webkit-scrollbar { display: none; }
+.fchip {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px;
+  min-height: 44px; padding: 0 13px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--panel); color: var(--ink2);
+  font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+.fchip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.notes { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.note-item {
+  display: flex; gap: 8px; align-items: flex-start;
+  background: var(--panel); border: 1.5px solid var(--line);
+  border-radius: 16px; padding: 8px; box-shadow: var(--shadow);
+  position: relative; overflow: hidden;
+}
+.note-item.fav { border-color: var(--amber); }
+.note-item.flash { animation: flashIn 1.1s ease; }
+@keyframes flashIn {
+  0% { box-shadow: 0 0 0 3px var(--hl); background: var(--hl-soft); }
+  70% { box-shadow: 0 0 0 3px var(--hl); background: var(--panel); }
+  100% { box-shadow: var(--shadow); background: var(--panel); }
+}
+.nchk {
+  flex: 0 0 44px; width: 44px; height: 44px; margin-top: 2px;
+  border-radius: 50%; border: 2px solid var(--line);
+  background: var(--panel2); color: transparent;
+  font-size: 18px; font-weight: 900; line-height: 1;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+}
+.nchk[aria-checked="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.nbody { flex: 1; min-width: 0; }
+.ntop { display: flex; gap: 6px; align-items: flex-start; }
+.ntop .star { margin-left: auto; }
+.ntext { flex: 1; min-width: 0; margin: 0; padding-top: 11px; font-size: 14.5px; line-height: 1.5; font-weight: 650; word-break: break-word; }
+.done .ntext { text-decoration: line-through; color: var(--ink3); font-weight: 500; }
+.star { flex: 0 0 44px; background: transparent; border-color: transparent; font-size: 18px; }
+.star.on { background: var(--hl-soft); border-color: var(--hl); }
+.nlink {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; max-width: 100%; margin-top: 4px; padding: 6px 10px;
+  background: var(--blue-soft); color: var(--blue); border-radius: 12px;
+  font-size: 12.5px; font-weight: 800; text-decoration: none; word-break: break-all;
+}
+.nmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+.catsel {
+  min-height: 44px; max-width: 100%;
+  border-radius: 12px; border: 1.5px solid var(--line);
+  background: var(--panel2); color: var(--ink);
+  font-size: 13px; font-weight: 800; padding: 0 8px; cursor: pointer;
+}
+.ntag { font-size: 10.5px; font-weight: 900; padding: 3px 7px; border-radius: 999px; background: var(--hl-soft); color: var(--ink); }
+.ndate { font-size: 11px; color: var(--ink3); font-weight: 600; }
+.del { flex: 0 0 44px; margin-left: auto; background: transparent; border-color: transparent; color: var(--ink2); font-size: 15px; }
+.clipfoot { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+
+/* ---------- 토스트 · 되돌리기 · 모달 ---------- */
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  width: max-content; max-width: min(92vw, 420px);
+  background: var(--btn); color: var(--btn-ink);
+  padding: 11px 16px; border-radius: 14px;
+  font-size: 13px; font-weight: 800; line-height: 1.4; text-align: center;
+  z-index: 70; box-shadow: 0 10px 26px rgba(0, 0, 0, .3);
+}
+.toast.raise { bottom: calc(78px + env(safe-area-inset-bottom)); }
+.undobar {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  width: min(92vw, 420px);
+  background: #1C2333; color: #FFFDF8;
+  border-radius: 16px; display: flex; align-items: center; gap: 8px;
+  padding: 8px 8px 10px 14px; z-index: 65; overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+}
+[data-theme="dark"] .undobar { background: #EEF2FA; color: #121826; }
+.utext { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 800; }
+.ubtn { min-height: 44px; background: transparent; color: inherit; border: 1.5px solid currentColor; border-radius: 12px; font-size: 13px; font-weight: 800; padding: 0 12px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.ucount { display: inline-block; min-width: 12px; text-align: center; font-family: var(--font-disp); font-size: 16px; }
+.uprogress { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--hl); display: block; }
+
+.modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; }
+.modalback { position: absolute; inset: 0; background: rgba(8, 11, 18, .56); }
+.sheet {
+  position: relative; z-index: 1; width: min(100%, 560px); max-height: 88vh; overflow-y: auto;
+  background: var(--panel); border-radius: 22px 22px 0 0;
+  padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, .35);
+  animation: sheetUp .2s ease;
+}
+@keyframes sheetUp { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (min-width: 640px) {
+  .modal { align-items: center; }
+  .sheet { border-radius: 22px; }
+}
+.sheethead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sheethead .h2 { font-size: 19px; }
+.langlist { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.langopt {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 52px; padding: 0 14px; border-radius: 14px;
+  border: 1.5px solid var(--line); background: var(--panel2);
+  font-size: 15px; font-weight: 800; color: var(--ink); cursor: pointer;
+}
+.langopt.on { border-color: var(--btn); background: var(--btn); color: var(--btn-ink); }
+.langopt span { font-size: 11px; opacity: .75; font-weight: 900; letter-spacing: .06em; }
+.bsec { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.bkta { min-height: 88px; font-size: 13px; }
+.bkerr { color: var(--red); font-size: 13px; font-weight: 800; margin: 8px 0 0; }
+.bkconfirm { margin-top: 10px; padding: 12px; border-radius: 14px; background: var(--amber-soft); border: 1.5px solid var(--amber); }
+.bkconfirm p { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; line-height: 1.5; }
+.filelabel { position: relative; overflow: hidden; }
+.filelabel input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+/* ---------- 푸터 ---------- */
+.foot { margin: 18px 4px 0; text-align: center; font-size: 11px; line-height: 1.6; color: var(--ink3); }
+
+/* 좁은 화면 */
+@media (max-width: 359px) {
+  .tab { font-size: 12.5px; gap: 4px; }
+  .app { padding-left: 10px; padding-right: 10px; }
+  .wlab { min-width: 64px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <rect x="3" y="10" width="19" height="24" rx="5" fill="#FF6B6B" transform="rotate(-9 12 22)"/>
+          <rect x="9" y="6" width="20" height="25" rx="5" fill="#3FD0BE" transform="rotate(1 19 18)"/>
+          <rect x="14" y="9" width="21" height="25" rx="5" fill="#FFF7E6" transform="rotate(9 24 21)"/>
+          <rect x="20" y="17" width="12" height="3.4" rx="1.7" fill="#1C2333" opacity=".85" transform="rotate(9 26 19)"/>
+          <rect x="21" y="23" width="9" height="3.4" rx="1.7" fill="#FFD84D" transform="rotate(9 26 25)"/>
+          <rect x="22" y="29" width="7" height="3.4" rx="1.7" fill="#1C2333" opacity=".45" transform="rotate(9 26 30)"/>
+        </svg>
+      </div>
+      <div class="brandtx">
+        <h1 class="appname" data-i18n="appName">정보 압축 클리퍼</h1>
+        <p class="tagline" data-i18n="tagline">긴 글 3줄 압축 · A vs B 비교 · 3초 클리퍼</p>
+      </div>
+    </div>
+    <div class="topacts">
+      <button type="button" class="btn langbtn" id="langBtn" aria-label="언어" data-i18n-aria="langLabel"><span id="langCur">KO</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="iconbtn" id="themeBtn" aria-label="다크 모드로 보기">☀️</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="기능 탭" data-i18n-aria="tabsLabel">
+    <button type="button" class="tab on" id="tab-comp" role="tab" aria-selected="true" aria-controls="panel-comp" data-tab="comp"><span class="tico" aria-hidden="true">✂️</span><span class="tlab" data-i18n="tabComp">3줄 압축</span></button>
+    <button type="button" class="tab" id="tab-cmp" role="tab" aria-selected="false" aria-controls="panel-cmp" data-tab="cmp"><span class="tico" aria-hidden="true">⚖️</span><span class="tlab" data-i18n="tabCmp">A vs B 비교</span></button>
+    <button type="button" class="tab" id="tab-clip" role="tab" aria-selected="false" aria-controls="panel-clip" data-tab="clip"><span class="tico" aria-hidden="true">🔖</span><span class="tlab" data-i18n="tabClip">3초 클리퍼</span></button>
+  </nav>
+
+  <main id="main">
+
+    <!-- ================= 1. 3줄 압축 · 함정 감별기 ================= -->
+    <section class="panel" id="panel-comp" role="tabpanel" aria-labelledby="tab-comp">
+      <div class="exrow">
+        <span class="exlabel" data-i18n="exLabel">예시로 1탭 체험</span>
+        <div class="exchips">
+          <button type="button" class="exchip" id="exGrant"><span aria-hidden="true">🎓</span><span data-i18n="exGrant">청년 지원금 공고 예시</span></button>
+          <button type="button" class="exchip" id="exLease"><span aria-hidden="true">🏠</span><span data-i18n="exLease">월세 특약 예시</span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="sr" for="compText" data-i18n="compInputLabel">공고문·계약서·뉴스 붙여넣기</label>
+        <textarea id="compText" class="ta" rows="5" maxlength="12000" data-i18n-ph="compPlaceholder" spellcheck="false" aria-label="공고문·계약서·뉴스 붙여넣기" data-i18n-aria="compInputLabel"></textarea>
+        <div class="inrow">
+          <span class="meta" id="compMeta">0자</span>
+          <div class="inacts">
+            <button type="button" class="btn ghost" id="compClear" data-i18n="clear">지우기</button>
+            <button type="button" class="btn primary" id="compRun"><span aria-hidden="true">✂️</span><span data-i18n="compRun">압축하기</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="compEmpty" class="card empty" hidden>
+        <svg viewBox="0 0 160 100" aria-hidden="true">
+          <rect x="16" y="14" width="72" height="72" rx="12" fill="var(--panel2)" stroke="var(--line)" stroke-width="2"/>
+          <rect x="27" y="28" width="48" height="5" rx="2.5" fill="var(--line)"/>
+          <rect x="27" y="40" width="38" height="5" rx="2.5" fill="var(--line)"/>
+          <rect x="27" y="52" width="44" height="5" rx="2.5" fill="var(--hl)"/>
+          <rect x="27" y="64" width="30" height="5" rx="2.5" fill="var(--line)"/>
+          <circle cx="118" cy="52" r="24" fill="var(--hl)"/>
+          <text x="118" y="60" text-anchor="middle" font-size="23">✂️</text>
+        </svg>
+        <h3 id="compEmptyTitle" data-i18n="compEmptyTitle">아직 정리한 글이 없어요</h3>
+        <p data-i18n="compEmptyDesc">위 예시를 누르거나 공고문·계약서·뉴스를 붙여넣어 보세요.</p>
+      </div>
+
+      <div id="compResult" hidden>
+        <div class="card sumcard">
+          <div class="cardhead">
+            <h2 class="h2"><span aria-hidden="true">📌</span><span data-i18n="resSummary">핵심 3줄</span></h2>
+            <span class="pill" id="compPct">-0%</span>
+          </div>
+          <div id="compViz" class="viz"></div>
+          <div id="compFacts" class="facts"></div>
+          <ol class="sumlines" id="compSummary"></ol>
+        </div>
+
+        <div class="card">
+          <div class="cardhead">
+            <h2 class="h2"><span aria-hidden="true">✅</span><span data-i18n="resActions">지금 해야 할 일</span></h2>
+            <span class="pill cnt" id="compActN">0</span>
+          </div>
+          <ul class="acts" id="compActions"></ul>
+        </div>
+
+        <div class="card">
+          <div class="cardhead">
+            <h2 class="h2"><span aria-hidden="true">⚠️</span><span data-i18n="resTraps">놓치면 손해 · 함정</span></h2>
+            <span class="pill cnt" id="compTrapN">0</span>
+          </div>
+          <div class="traps" id="compTraps"></div>
+        </div>
+
+        <div class="airow" id="aiSlot"><button type="button" class="btn aibtn" id="aiCopy"><span aria-hidden="true">🤖</span><span data-i18n="aiBtn">AI에게 더 깊게 맡기기</span></button></div>
+        <p class="note" data-i18n="compDisclaimer">규칙 기반 1차 정리예요. 계약·지원금 조건은 원문과 공식 기관에서 꼭 확인하세요.</p>
+      </div>
+    </section>
+
+    <!-- ================= 2. A vs B 비교 결정 보드 ================= -->
+    <section class="panel" id="panel-cmp" role="tabpanel" aria-labelledby="tab-cmp" hidden>
+      <div class="exrow">
+        <span class="exlabel" data-i18n="exLabel">예시로 1탭 체험</span>
+        <div class="exchips">
+          <button type="button" class="exchip" id="cmpExStay"><span aria-hidden="true">🏠</span><span data-i18n="cmpPresetStayShort">숙소 A vs B</span></button>
+          <button type="button" class="exchip" id="cmpExAcad"><span aria-hidden="true">🎓</span><span data-i18n="cmpPresetAcademyShort">학원 A vs B</span></button>
+          <button type="button" class="exchip plain" id="cmpNew"><span aria-hidden="true">🧹</span><span data-i18n="cmpNew">새로 시작</span></button>
+        </div>
+      </div>
+
+      <div class="cmpgrid" id="cmpOpts"></div>
+      <button type="button" class="btn addopt" id="cmpAdd"><span aria-hidden="true">＋</span><span data-i18n="cmpAdd">선택지 추가 (최대 4개)</span></button>
+
+      <div class="card">
+        <div class="cardhead">
+          <h2 class="h2"><span aria-hidden="true">🎚</span><span data-i18n="cmpWeights">우선순위 가중치</span></h2>
+          <span class="meta" data-i18n="cmpWeightsHint">0 = 무시 · 5 = 최우선</span>
+        </div>
+        <div id="cmpWeights" class="weights"></div>
+        <p class="wnote" id="cmpWNote" hidden></p>
+      </div>
+
+      <div class="card empty" id="cmpEmpty" hidden>
+        <h3 data-i18n="cmpNeedFill">선택지 2개에 이름을 넣고 가격·시간을 채워 주세요.</h3>
+      </div>
+
+      <div id="cmpVerdict" hidden>
+        <div class="card reccard" id="cmpRec">
+          <div class="cardhead">
+            <h2 class="h2"><span aria-hidden="true">🏆</span><span data-i18n="cmpRecTitle">지금 나에게 맞는 선택</span></h2>
+          </div>
+          <div id="cmpRecBody"></div>
+        </div>
+
+        <div class="card">
+          <div class="cardhead">
+            <h2 class="h2"><span aria-hidden="true">📊</span><span data-i18n="cmpScore">종합 점수</span></h2>
+          </div>
+          <div id="cmpViz" class="viz"></div>
+          <div id="cmpSens" class="sens"></div>
+        </div>
+
+        <div class="card">
+          <div class="cardhead">
+            <h2 class="h2"><span aria-hidden="true">📋</span><span data-i18n="cmpTable">한눈에 비교표</span></h2>
+          </div>
+          <div class="tblwrap"><table class="cmptable" id="cmpTable"></table></div>
+          <p class="note" data-i18n="cmpScoreNote">점수는 입력값을 0~100으로 환산한 참고용이에요. 장점·단점은 적은 개수로 셉니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. 3초 링크·메모 클리퍼 ================= -->
+    <section class="panel" id="panel-clip" role="tabpanel" aria-labelledby="tab-clip" hidden>
+      <div class="card">
+        <label class="sr" for="clipInput" data-i18n="clipInputLabel">링크나 메모 입력</label>
+        <textarea id="clipInput" class="ta clipinput" rows="2" maxlength="600" data-i18n-ph="clipPh" spellcheck="false" aria-label="링크나 메모 입력" data-i18n-aria="clipInputLabel"></textarea>
+        <div class="inrow">
+          <span class="meta"><span aria-hidden="true">🔗</span> <span data-i18n="clipAutoHint">링크 자동 인식 · 자동 분류</span></span>
+          <button type="button" class="btn primary" id="clipAddBtn"><span aria-hidden="true">＋</span><span data-i18n="clipAdd">담기</span></button>
+        </div>
+      </div>
+
+      <div class="card statcard">
+        <div class="statleft">
+          <span class="bignum" id="clipTotal">0</span>
+          <span class="statlab" data-i18n="clipStatsTotal">담은 메모</span>
+        </div>
+        <div class="statright">
+          <div id="clipViz" class="viz"></div>
+          <div class="statmeta">
+            <span id="clipDoneMeta">완료 0/0</span>
+            <span id="clipFavMeta">⭐ 0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filterrow" id="clipFilters" role="tablist"></div>
+
+      <ul class="notes" id="clipList"></ul>
+
+      <div id="clipEmpty" class="card empty" hidden>
+        <svg viewBox="0 0 160 100" aria-hidden="true">
+          <rect x="30" y="16" width="100" height="68" rx="12" fill="var(--panel2)" stroke="var(--line)" stroke-width="2"/>
+          <rect x="44" y="30" width="54" height="6" rx="3" fill="var(--hl)"/>
+          <rect x="44" y="44" width="70" height="5" rx="2.5" fill="var(--line)"/>
+          <rect x="44" y="56" width="46" height="5" rx="2.5" fill="var(--line)"/>
+          <circle cx="118" cy="68" r="18" fill="var(--blue)"/>
+          <text x="118" y="75" text-anchor="middle" font-size="20" fill="#fff">＋</text>
+        </svg>
+        <h3 id="clipEmptyTitle" data-i18n="clipEmptyTitle">담아 둔 메모가 없어요</h3>
+        <p id="clipEmptyDesc" data-i18n="clipEmptyDesc">위에 링크나 메모를 붙여넣고 [＋ 담기]를 누르면 자동으로 분류돼요.</p>
+      </div>
+
+      <div class="clipfoot">
+        <button type="button" class="btn ghost" id="clipBackupBtn"><span aria-hidden="true">💾</span><span data-i18n="clipBackup">백업·복원</span></button>
+        <span class="meta" data-i18n="clipSampleHint">예시 메모는 지워도 그대로 써도 돼요.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p data-i18n="footNote">로그인·서버 없음 · 모든 내용은 이 기기에만 저장 · 개인정보 0</p>
+  </footer>
+</div>
+
+<div id="undoBar" class="undobar" hidden role="status" aria-live="polite">
+  <span class="utext" id="undoText">메모를 지웠어요</span>
+  <button type="button" class="ubtn" id="undoBtn"><span data-i18n="clipUndo">되돌리기</span><span class="ucount" id="undoSec">6</span></button>
+  <i class="uprogress" id="undoProg"></i>
+</div>
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modalback" id="modalBack"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="sheethead">
+      <h2 id="modalTitle" class="h2"></h2>
+      <button type="button" class="iconbtn" id="modalClose" aria-label="닫기" data-i18n-aria="clipClose">✕</button>
+    </div>
+    <div id="modalBody" class="sheetbody"></div>
+  </div>
+</div>
+
+<script>window.__IO_MINI=false;</script>
+<script>/* 정보 압축 클리퍼 — 4개국어 문자열 · 예시 · 비교 프리셋 · 첫 실행 메모 */
+(function (root) {
+  'use strict';
+
+  var LANGS = ['ko', 'en', 'ja', 'zh'];
+  var LANG_NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
+  var LANG_SHORT = { ko: 'KO', en: 'EN', ja: 'JA', zh: 'ZH' };
+
+  var STR = {};
+
+  STR.ko = {
+    appName: '정보 압축 클리퍼',
+    tagline: '3줄 압축 · A vs B 비교 · 3초 클리퍼',
+    langLabel: '언어',
+    tabsLabel: '기능 탭',
+    themeToLight: '라이트 모드로 보기',
+    themeToDark: '다크 모드로 보기',
+    tabComp: '3줄 압축',
+    tabCmp: 'A vs B 비교',
+    tabClip: '3초 클리퍼',
+    exLabel: '예시로 1탭 체험',
+    exGrant: '청년 지원금 공고 예시',
+    exLease: '월세 특약 예시',
+    clear: '지우기',
+    compInputLabel: '공고문·계약서·뉴스 붙여넣기',
+    compPlaceholder: '공고문·계약서·뉴스를 붙여넣으면 바로 3줄·할 일·함정으로 쪼개 드려요.',
+    compRun: '압축하기',
+    compChars: '{n}자',
+    compPct: '{p}% 압축',
+    compTruncated: '길어서 앞 12,000자만 분석했어요.',
+    compEmptyTitle: '아직 정리한 글이 없어요',
+    compEmptyDesc: '위 예시를 누르거나 공고문·계약서·뉴스를 붙여넣어 보세요.',
+    resSummary: '핵심 3줄',
+    resActions: '지금 해야 할 일',
+    resTraps: '놓치면 손해 · 함정',
+    factDate: '마감·기한',
+    factAmount: '금액',
+    noActions: '뚜렷한 행동 항목이 없어요. 원문에서 날짜와 금액을 확인하세요.',
+    noTraps: '뚜렷한 함정 키워드는 없어요. 원문의 ‘단, · 예외’ 문장은 직접 확인하세요.',
+    trapHigh: '위험',
+    trapMid: '주의',
+    aiBtn: 'AI에게 더 깊게 맡기기',
+    aiCopied: '프롬프트를 복사했어요. ChatGPT·Gemini에 붙여넣어 보세요.',
+    aiCopyFail: '복사가 막혔어요. 프롬프트 창의 글을 길게 눌러 복사해 주세요.',
+    aiPromptIntro: '아래 글을 정보 압축 앱에서 1차 정리했어. 빠진 함정·예외 조건과 꼭 해야 할 일을 더 깊게 분석해줘.',
+    aiPromptSrc: '원문',
+    aiPromptSum: '핵심',
+    aiPromptAct: '할 일',
+    aiPromptTrap: '함정',
+    compDisclaimer: '규칙 기반 1차 정리예요. 계약·지원금 조건은 원문과 공식 기관에서 꼭 확인하세요.',
+    vizSrc: '원문',
+    vizKey: '핵심',
+    vizAct: '할 일',
+    vizTrap: '함정',
+    trap_dup: '중복 수급 불가',
+    tip_dup: '다른 지원금·혜택과 겹치면 한쪽이 끊길 수 있어요.',
+    trap_auto: '자동 갱신·결제',
+    tip_auto: '기한 전에 해지하지 않으면 다음 결제·연장이 자동으로 진행돼요.',
+    trap_penalty: '위약금·해지 비용',
+    tip_penalty: '중간에 그만두면 남은 금액이나 위약금을 물어야 해요.',
+    trap_fee: '별도 수수료·세금',
+    tip_fee: '표시된 금액 외에 수수료·세금이 더해질 수 있어요.',
+    trap_refund: '환불 불가',
+    tip_refund: '한 번 내면 돌려받기 어려워요. 결제 전에 꼭 확인하세요.',
+    trap_clawback: '지원금 환수',
+    tip_clawback: '조건을 어기거나 중복으로 받으면 받은 돈을 돌려내야 해요.',
+    trap_except: '예외·제외 조건',
+    tip_except: '‘단, 다만, 제외’ 뒤 조건에 걸리면 대상에서 빠져요.',
+    trap_restore: '원상복구·배상',
+    tip_restore: '헐거나 바꾼 부분이 있으면 내 돈으로 되돌려야 해요.',
+    trap_late: '기한 놓치면 중단',
+    tip_late: '기한 안에 내지 않으면 지원이 끊기거나 자격이 사라져요.',
+    trap_burden: '비용 전가',
+    tip_burden: '표시 가격 밖에 비용이 붙거나 상대가 부담을 넘길 수 있어요.',
+    trap_deposit: '보증금 위험',
+    tip_deposit: '돌려받으려면 통장·사진·기록을 남겨 두세요.',
+    trap_consent: '개인정보·마케팅 동의',
+    tip_consent: '동의하면 내 정보가 다른 곳에도 쓰이거나 연락이 올 수 있어요.',
+    cmpPresetStayShort: '숙소 A vs B',
+    cmpPresetAcademyShort: '학원 A vs B',
+    cmpNew: '새로 시작',
+    cmpOptLabel: '선택지 {L}',
+    cmpOptName: '선택지 {L} 이름',
+    cmpNamePh: '예: 숙소 A',
+    cmpPrice: '가격 (숫자)',
+    cmpTime: '시간 (분)',
+    cmpPros: '장점 (쉼표로 구분)',
+    cmpCons: '단점 (쉼표로 구분)',
+    cmpPricePh: '65000',
+    cmpTimePh: '12',
+    cmpProsPh: '조용함, 조식 포함',
+    cmpConsPh: '역에서 멂, 소음',
+    cmpRemove: '선택지 {L} 삭제',
+    cmpAdd: '선택지 추가 (최대 4개)',
+    cmpWeights: '우선순위 가중치',
+    cmpWeightsHint: '0 = 무시 · 5 = 최우선',
+    cmpWPrice: '가격',
+    cmpWTime: '시간',
+    cmpWPros: '장점',
+    cmpWCons: '단점 적음',
+    critPrice: '가격',
+    critTime: '시간',
+    critPros: '장점',
+    critCons: '단점 적음',
+    cmpRecTitle: '지금 나에게 맞는 선택',
+    cmpWinnerName: '{name} 추천',
+    cmpGap: '2위 {name} · {gap}점 차',
+    cmpTieGap: '{a} · {b} 동점',
+    cmpScore: '종합 점수',
+    cmpTable: '한눈에 비교표',
+    rowPrice: '가격',
+    rowTime: '시간',
+    rowPros: '장점',
+    rowCons: '단점',
+    rowTotal: '종합',
+    cmpSensTitle: '하나만 본다면?',
+    cmpSens: '{crit}만 → {name}',
+    cmpScoreNote: '점수는 입력값을 0~100으로 환산한 참고용이에요. 장점·단점은 적은 개수로 셉니다.',
+    cmpNeedFill: '선택지 2개에 이름을 넣고 가격·시간을 채워 주세요.',
+    cmpWeightsZero: '중요도를 모두 0으로 두어 4가지 기준을 똑같이 계산했어요.',
+    reasonLead: '{name} — {c1}·{c2} 우세 · 종합 {total}점 1위',
+    reasonLeadOne: '{name} — {c1} 우세 · 종합 {total}점 1위',
+    reasonLeadZero: '{name} — 모든 기준이 비슷해 종합 {total}점 1위',
+    reasonTradeoff: '단, {rcrit}만 보면 {rname} 우세. {wcrit} 비중을 낮추면 역전될 수 있어요.',
+    reasonTradeoff2: '{rname}이 {rcrit}에서 더 낫지만, 여러 기준을 합치면 {name} 우세예요.',
+    reasonClose: '2위와 {gap}점 차 — {wcrit} 중요도를 바꾸면 순위가 뒤집힐 수 있어요.',
+    reasonSolid: '2위와 {gap}점 차로 여유가 있어요.',
+    reasonTie: '두 선택지가 {total}점 동점 — 가장 중요한 {wcrit}에선 {who} 우세.',
+    reasonTieEven: '두 선택지가 똑같아요. 중요도를 바꿔 보세요.',
+    clipInputLabel: '링크나 메모 입력',
+    clipPh: '링크나 메모를 붙여넣으세요 (예: 공고 링크, 해야 할 일)',
+    clipAdd: '담기',
+    clipAutoHint: '링크 자동 인식 · 자동 분류',
+    clipCatTodo: '할 일',
+    clipCatMoney: '돈·지원금',
+    clipCatStudy: '공부',
+    clipCatEtc: '기타',
+    clipAdded: '담았어요! 자동 분류 → {cat}',
+    clipFilterAll: '전체 {n}',
+    clipFilterFav: '⭐ 즐겨찾기 {n}',
+    clipPinAria: '{text} 즐겨찾기 고정',
+    clipUnpinAria: '{text} 핀 해제',
+    clipCheckAria: '{text} 완료 표시',
+    clipUncheckAria: '{text} 완료 해제',
+    clipDelAria: '{text} 삭제',
+    clipCatAria: '{text} 분류 바꾸기',
+    clipLinkAria: '링크 열기: {url}',
+    clipSampleTag: '예시',
+    clipEmptyTitle: '담아 둔 메모가 없어요',
+    clipEmptyDesc: '위에 링크나 메모를 붙여넣고 [＋ 담기]를 누르면 자동으로 분류돼요.',
+    clipNoMatch: '이 필터에 해당하는 메모가 없어요.',
+    clipStatsTotal: '담은 메모',
+    clipStatsDone: '완료 {d}/{t}',
+    clipStatsFav: '⭐ {n}',
+    clipSampleHint: '예시 메모는 지워도 그대로 써도 돼요.',
+    clipDeleted: '메모를 지웠어요',
+    clipUndo: '되돌리기',
+    clipRestored: '되돌렸어요',
+    clipPinned: '즐겨찾기에 고정했어요',
+    clipUnpinned: '핀을 풀었어요',
+    clipBackup: '백업·복원',
+    clipBackupTitle: '백업·복원 (로그인 불필요)',
+    clipBackupNote: 'JSON에는 메모 내용만 들어가고 개인정보는 없어요.',
+    clipExport: 'JSON 파일 저장',
+    clipCopyJson: 'JSON 복사',
+    clipShowJson: 'JSON 보기',
+    clipLongPressHint: '아래 글을 길게 눌러 전체 선택 → 복사하세요.',
+    clipImportTitle: '불러오기 (지금 메모를 덮어써요)',
+    clipPickFile: '파일 선택',
+    clipPastePh: '백업 JSON을 여기에 붙여넣어도 돼요',
+    clipImportBtn: '불러오기',
+    clipImportConfirm: '메모 {n}개를 불러와요. 지금 메모 {m}개는 사라져요.',
+    clipImportOk: '덮어쓰기',
+    clipImportDone: '메모 {n}개를 불러왔어요',
+    clipImportBad: '백업 형식이 올바르지 않아요',
+    clipImportEmpty: '불러올 메모가 없어요',
+    clipJsonCopied: '백업 JSON을 복사했어요',
+    clipNothingExport: '내보낼 메모가 없어요',
+    clipExportDone: '백업 파일을 만들었어요',
+    clipCancel: '취소',
+    clipClose: '닫기',
+    langTitle: '언어 선택',
+    footNote: '로그인·서버 없음 · 모든 내용은 이 기기에만 저장 · 개인정보 0'
+  };
+
+  STR.en = {
+    appName: 'Info Clipper',
+    tagline: '3-line digest · A vs B board · 3-sec clipper',
+    langLabel: 'Language',
+    tabsLabel: 'Tool tabs',
+    themeToLight: 'Switch to light mode',
+    themeToDark: 'Switch to dark mode',
+    tabComp: '3-line digest',
+    tabCmp: 'A vs B compare',
+    tabClip: '3-sec clipper',
+    exLabel: 'Try a sample in 1 tap',
+    exGrant: 'Youth grant notice sample',
+    exLease: 'Lease clause sample',
+    clear: 'Clear',
+    compInputLabel: 'Paste a notice, contract, or article',
+    compPlaceholder: 'Paste a notice, contract, or article to split it into 3 key lines, to-dos, and traps.',
+    compRun: 'Compress',
+    compChars: '{n} chars',
+    compPct: '{p}% shorter',
+    compTruncated: 'Long text: analyzed the first 12,000 characters only.',
+    compEmptyTitle: 'Nothing compressed yet',
+    compEmptyDesc: 'Tap a sample above or paste a notice, contract, or article.',
+    resSummary: 'Key 3 lines',
+    resActions: 'Do this now',
+    resTraps: 'Hidden traps · costs',
+    factDate: 'Deadline',
+    factAmount: 'Amount',
+    noActions: 'No clear action items found. Check dates and amounts in the original.',
+    noTraps: 'No clear trap keywords found. Still read any “but / except” lines yourself.',
+    trapHigh: 'High risk',
+    trapMid: 'Caution',
+    aiBtn: 'Hand to AI for a deeper read',
+    aiCopied: 'Prompt copied. Paste it into ChatGPT or Gemini.',
+    aiCopyFail: 'Copy was blocked. Long-press the prompt text to copy it.',
+    aiPromptIntro: 'I made a first pass on the text below in Info Clipper. Analyze it deeper: missing traps, exceptions, and must-do actions.',
+    aiPromptSrc: 'Original',
+    aiPromptSum: 'Key lines',
+    aiPromptAct: 'To-do',
+    aiPromptTrap: 'Traps',
+    compDisclaimer: 'A rule-based first pass. Always check contracts and grants against the original and the official source.',
+    vizSrc: 'Input',
+    vizKey: 'Key',
+    vizAct: 'To-do',
+    vizTrap: 'Traps',
+    trap_dup: 'No double benefits',
+    tip_dup: 'If it overlaps another benefit, one of them can be cut.',
+    trap_auto: 'Auto-renewal · charge',
+    tip_auto: 'Unless you cancel before the deadline, the next charge or renewal happens automatically.',
+    trap_penalty: 'Penalty · exit fee',
+    tip_penalty: 'Quitting early can cost you the remaining fee or a penalty.',
+    trap_fee: 'Extra fees or tax',
+    tip_fee: 'Fees or tax may be added on top of the shown price.',
+    trap_refund: 'Non-refundable',
+    tip_refund: 'Hard to get back once paid. Check before you pay.',
+    trap_clawback: 'Clawback',
+    tip_clawback: 'Break the rules or double-dip and you must return the money.',
+    trap_except: 'Exceptions apply',
+    tip_except: 'If you meet the condition after “but / except”, you are out.',
+    trap_restore: 'Restore or pay damages',
+    tip_restore: 'Anything you alter may have to be restored at your cost.',
+    trap_late: 'Cut off if late',
+    tip_late: 'Miss the deadline and support stops or you lose eligibility.',
+    trap_burden: 'Cost shifted to you',
+    tip_burden: 'Extra costs — or the other side’s burden — can land on you.',
+    trap_deposit: 'Deposit at risk',
+    tip_deposit: 'Keep bank records, photos, and notes so you can get it back.',
+    trap_consent: 'Privacy · marketing consent',
+    tip_consent: 'Agreeing lets your info or calls go to other places.',
+    cmpPresetStayShort: 'Lodging A vs B',
+    cmpPresetAcademyShort: 'Academy A vs B',
+    cmpNew: 'Start fresh',
+    cmpOptLabel: 'Option {L}',
+    cmpOptName: 'Option {L} name',
+    cmpNamePh: 'e.g. Lodging A',
+    cmpPrice: 'Price (number)',
+    cmpTime: 'Time (min)',
+    cmpPros: 'Pros (comma-separated)',
+    cmpCons: 'Cons (comma-separated)',
+    cmpPricePh: '65000',
+    cmpTimePh: '12',
+    cmpProsPh: 'quiet, breakfast included',
+    cmpConsPh: 'far from station, noisy',
+    cmpRemove: 'Remove option {L}',
+    cmpAdd: 'Add option (max 4)',
+    cmpWeights: 'Priority weights',
+    cmpWeightsHint: '0 = ignore · 5 = top priority',
+    cmpWPrice: 'Price',
+    cmpWTime: 'Time',
+    cmpWPros: 'Pros',
+    cmpWCons: 'Few cons',
+    critPrice: 'Price',
+    critTime: 'Time',
+    critPros: 'Pros',
+    critCons: 'Few cons',
+    cmpRecTitle: 'Best for you now',
+    cmpWinnerName: 'Pick: {name}',
+    cmpGap: '{gap} pts ahead of #2 {name}',
+    cmpTieGap: '{a} · {b} tied',
+    cmpScore: 'Total score',
+    cmpTable: 'Comparison at a glance',
+    rowPrice: 'Price',
+    rowTime: 'Time',
+    rowPros: 'Pros',
+    rowCons: 'Cons',
+    rowTotal: 'Total',
+    cmpSensTitle: 'If only one thing mattered?',
+    cmpSens: '{crit} only → {name}',
+    cmpScoreNote: 'Scores convert your inputs to 0–100 for reference. Pros and cons are counted by number of items.',
+    cmpNeedFill: 'Add a name for 2 options and fill in price and time.',
+    cmpWeightsZero: 'All weights are 0, so every criterion counts equally.',
+    reasonLead: '{name} — leads on {c1} & {c2} · #1 at {total} pts',
+    reasonLeadOne: '{name} — leads on {c1} · #1 at {total} pts',
+    reasonLeadZero: '{name} — all criteria are close · #1 at {total} pts',
+    reasonTradeoff: 'But {rname} wins on {rcrit}. Lower the {wcrit} weight and it can flip.',
+    reasonTradeoff2: '{rname} is better on {rcrit}, but combined {name} comes out ahead.',
+    reasonClose: '{gap} pts over #2 — changing the {wcrit} weight can flip the ranking.',
+    reasonSolid: '{gap} pts of room over #2.',
+    reasonTie: 'Tied at {total} pts — on the top weight ({wcrit}), {who} leads.',
+    reasonTieEven: 'Both options are identical. Try different weights.',
+    clipInputLabel: 'Enter a link or memo',
+    clipPh: 'Paste a link or memo (e.g. a notice link, a to-do)',
+    clipAdd: 'Save',
+    clipAutoHint: 'Auto link detect · auto-sort',
+    clipCatTodo: 'To-do',
+    clipCatMoney: 'Money · grants',
+    clipCatStudy: 'Study',
+    clipCatEtc: 'Other',
+    clipAdded: 'Saved! Auto-category → {cat}',
+    clipFilterAll: 'All {n}',
+    clipFilterFav: '⭐ Favorites {n}',
+    clipPinAria: 'Pin {text} to favorites',
+    clipUnpinAria: 'Unpin {text}',
+    clipCheckAria: 'Mark {text} done',
+    clipUncheckAria: 'Mark {text} not done',
+    clipDelAria: 'Delete {text}',
+    clipCatAria: 'Change category of {text}',
+    clipLinkAria: 'Open link: {url}',
+    clipSampleTag: 'Sample',
+    clipEmptyTitle: 'No clipped memos yet',
+    clipEmptyDesc: 'Paste a link or memo above and tap [＋ Save] — it sorts itself.',
+    clipNoMatch: 'No memos in this view.',
+    clipStatsTotal: 'Clipped memos',
+    clipStatsDone: 'Done {d}/{t}',
+    clipStatsFav: '⭐ {n}',
+    clipSampleHint: 'Sample memos — delete them or just use them.',
+    clipDeleted: 'Memo deleted',
+    clipUndo: 'Undo',
+    clipRestored: 'Restored',
+    clipPinned: 'Pinned to favorites',
+    clipUnpinned: 'Unpinned',
+    clipBackup: 'Backup & restore',
+    clipBackupTitle: 'Backup & restore (no sign-in)',
+    clipBackupNote: 'The JSON holds only memo text — no personal data.',
+    clipExport: 'Save JSON file',
+    clipCopyJson: 'Copy JSON',
+    clipShowJson: 'Show JSON',
+    clipLongPressHint: 'Long-press the text below, select all, then copy.',
+    clipImportTitle: 'Import (overwrites current memos)',
+    clipPickFile: 'Choose file',
+    clipPastePh: 'Or paste backup JSON here',
+    clipImportBtn: 'Import',
+    clipImportConfirm: 'Import {n} memos. Your current {m} memos will be replaced.',
+    clipImportOk: 'Replace',
+    clipImportDone: 'Imported {n} memos',
+    clipImportBad: 'Not a valid backup format',
+    clipImportEmpty: 'No memos to import',
+    clipJsonCopied: 'Backup JSON copied',
+    clipNothingExport: 'Nothing to export',
+    clipExportDone: 'Backup file ready',
+    clipCancel: 'Cancel',
+    clipClose: 'Close',
+    langTitle: 'Choose language',
+    footNote: 'No login, no server · everything stays on this device · zero personal data'
+  };
+
+  STR.ja = {
+    appName: '情報クリッパー',
+    tagline: '長文を3行に · A vs B 比較 · 3秒クリップ',
+    langLabel: '言語',
+    tabsLabel: '機能タブ',
+    themeToLight: 'ライトモードに切り替え',
+    themeToDark: 'ダークモードに切り替え',
+    tabComp: '3行要約',
+    tabCmp: 'A vs B 比較',
+    tabClip: '3秒クリップ',
+    exLabel: '1タップで例を試す',
+    exGrant: '若者給付の公募例',
+    exLease: '賃貸特約の例',
+    clear: 'クリア',
+    compInputLabel: '公告・契約書・記事を貼り付け',
+    compPlaceholder: '公告・契約書・記事を貼り付けると、3行・やること・落とし穴にすぐ分けます。',
+    compRun: '圧縮する',
+    compChars: '{n}文字',
+    compPct: '{p}% 短縮',
+    compTruncated: '長いため先頭12,000文字だけ分析しました。',
+    compEmptyTitle: 'まだ要約がありません',
+    compEmptyDesc: '上の例を押すか、公告・契約書・記事を貼り付けてください。',
+    resSummary: '要点3行',
+    resActions: '今やること',
+    resTraps: '見落とすと損・落とし穴',
+    factDate: '締切・期限',
+    factAmount: '金額',
+    noActions: '明確な行動項目が見つかりません。原文で日付・金額を確認してください。',
+    noTraps: '明確な落とし穴キーワードはありません。「ただし・例外」の文は自分で確認してください。',
+    trapHigh: '高リスク',
+    trapMid: '注意',
+    aiBtn: 'AIにもっと深く分析させる',
+    aiCopied: 'プロンプトをコピーしました。ChatGPTやGeminiに貼り付けてください。',
+    aiCopyFail: 'コピーができませんでした。プロンプト画面の文を長押ししてコピーしてください。',
+    aiPromptIntro: '下の文章を情報クリッパーで一次整理しました。抜けた落とし穴・例外条件と必ずやることをもっと深く分析してください。',
+    aiPromptSrc: '原文',
+    aiPromptSum: '要点',
+    aiPromptAct: 'やること',
+    aiPromptTrap: '落とし穴',
+    compDisclaimer: 'ルールによる一次整理です。契約・給付は原文と公式窓口で必ず確認してください。',
+    vizSrc: '原文',
+    vizKey: '要点',
+    vizAct: 'やること',
+    vizTrap: '落とし穴',
+    trap_dup: '併給不可',
+    tip_dup: '他の給付と重なると片方が止まることがあります。',
+    trap_auto: '自動更新・決済',
+    tip_auto: '期限前に解約しないと、次の決済・更新が自動で進みます。',
+    trap_penalty: '違約金・解約費用',
+    tip_penalty: '途中でやめると残額や違約金を払うことになります。',
+    trap_fee: '別途の手数料・税',
+    tip_fee: '表示金額のほかに手数料・税金がかかることがあります。',
+    trap_refund: '返金不可',
+    tip_refund: '一度払うと戻りにくいです。支払い前に確認を。',
+    trap_clawback: '給付の返還',
+    tip_clawback: '条件違反や重複受給は返還が必要です。',
+    trap_except: '例外・除外条件',
+    tip_except: '「ただし・除外」の条件に当たると対象外です。',
+    trap_restore: '原状回復・賠償',
+    tip_restore: '壊したり変えたりした部分は自己負担で戻す必要があります。',
+    trap_late: '期限切れで停止',
+    tip_late: '期限内に出さないと支援停止や資格喪失になります。',
+    trap_burden: '費用の転嫁',
+    tip_burden: '表示価格以外の費用や相手の負担が回ってくることがあります。',
+    trap_deposit: '保証金のリスク',
+    tip_deposit: '返してもらうため、通帳・写真・記録を残しましょう。',
+    trap_consent: '個人情報・広告の同意',
+    tip_consent: '同意すると情報が他へ渡り、連絡が来ることがあります。',
+    cmpPresetStayShort: '宿 A vs B',
+    cmpPresetAcademyShort: '塾 A vs B',
+    cmpNew: '新規で始める',
+    cmpOptLabel: '選択肢 {L}',
+    cmpOptName: '選択肢 {L} の名前',
+    cmpNamePh: '例：宿 A',
+    cmpPrice: '価格（数値）',
+    cmpTime: '時間（分）',
+    cmpPros: '長所（カンマ区切り）',
+    cmpCons: '短所（カンマ区切り）',
+    cmpPricePh: '65000',
+    cmpTimePh: '12',
+    cmpProsPh: '静か、朝食付き',
+    cmpConsPh: '駅から遠い、騒音',
+    cmpRemove: '選択肢 {L} を削除',
+    cmpAdd: '選択肢を追加（最大4）',
+    cmpWeights: '優先度の重み',
+    cmpWeightsHint: '0 = 無視 · 5 = 最優先',
+    cmpWPrice: '価格',
+    cmpWTime: '時間',
+    cmpWPros: '長所',
+    cmpWCons: '短所が少ない',
+    critPrice: '価格',
+    critTime: '時間',
+    critPros: '長所',
+    critCons: '短所の少なさ',
+    cmpRecTitle: '今のあなたに合う選択',
+    cmpWinnerName: 'おすすめ：{name}',
+    cmpGap: '2位 {name} と {gap} 点差',
+    cmpTieGap: '{a}・{b} 同点',
+    cmpScore: '総合スコア',
+    cmpTable: 'ひと目で比較表',
+    rowPrice: '価格',
+    rowTime: '時間',
+    rowPros: '長所',
+    rowCons: '短所',
+    rowTotal: '総合',
+    cmpSensTitle: '一つだけ見るなら？',
+    cmpSens: '{crit} だけ → {name}',
+    cmpScoreNote: 'スコアは入力を0〜100に換算した参考値です。長所・短所は項目数で数えます。',
+    cmpNeedFill: '2つの選択肢に名前を入れ、価格・時間を埋めてください。',
+    cmpWeightsZero: '重みがすべて0なので、4つの基準を均等に計算しました。',
+    reasonLead: '{name} — {c1}・{c2} が有利 · 総合 {total} 点で1位',
+    reasonLeadOne: '{name} — {c1} が有利 · 総合 {total} 点で1位',
+    reasonLeadZero: '{name} — どの基準も近く、総合 {total} 点で1位',
+    reasonTradeoff: 'ただし {rcrit} だけなら {rname} が有利。{wcrit} の重みを下げると逆転も。',
+    reasonTradeoff2: '{rname} は {rcrit} で上ですが、合わせると {name} が上回ります。',
+    reasonClose: '2位と {gap} 点差 — {wcrit} の重みで順位が入れ替わることがあります。',
+    reasonSolid: '2位と {gap} 点差で余裕があります。',
+    reasonTie: '2つが {total} 点で同点 — 一番重い {wcrit} では {who} が上です。',
+    reasonTieEven: '2つは同じです。重みを変えてみてください。',
+    clipInputLabel: 'リンクやメモを入力',
+    clipPh: 'リンクやメモを貼り付け（例：公募リンク、やること）',
+    clipAdd: '保存',
+    clipAutoHint: 'リンク自動認識 · 自動分類',
+    clipCatTodo: 'やること',
+    clipCatMoney: 'お金・給付',
+    clipCatStudy: '勉強',
+    clipCatEtc: 'その他',
+    clipAdded: '保存しました！自動分類 → {cat}',
+    clipFilterAll: 'すべて {n}',
+    clipFilterFav: '⭐ お気に入り {n}',
+    clipPinAria: '{text} をお気に入りに固定',
+    clipUnpinAria: '{text} のピンを外す',
+    clipCheckAria: '{text} を完了にする',
+    clipUncheckAria: '{text} を未完了に戻す',
+    clipDelAria: '{text} を削除',
+    clipCatAria: '{text} の分類を変える',
+    clipLinkAria: 'リンクを開く：{url}',
+    clipSampleTag: '例',
+    clipEmptyTitle: '保存したメモはまだありません',
+    clipEmptyDesc: '上にリンクやメモを貼り付けて［＋ 保存］を押すと自動で分類されます。',
+    clipNoMatch: 'このフィルターのメモはありません。',
+    clipStatsTotal: '保存メモ',
+    clipStatsDone: '完了 {d}/{t}',
+    clipStatsFav: '⭐ {n}',
+    clipSampleHint: '例のメモは消してもそのまま使ってもOKです。',
+    clipDeleted: 'メモを削除しました',
+    clipUndo: '元に戻す',
+    clipRestored: '元に戻しました',
+    clipPinned: 'お気に入りに固定しました',
+    clipUnpinned: 'ピンを外しました',
+    clipBackup: 'バックアップ・復元',
+    clipBackupTitle: 'バックアップ・復元（ログイン不要）',
+    clipBackupNote: 'JSONにはメモの内容だけが入り、個人情報はありません。',
+    clipExport: 'JSONファイルを保存',
+    clipCopyJson: 'JSONをコピー',
+    clipShowJson: 'JSONを表示',
+    clipLongPressHint: '下の文を長押しして全選択 → コピーしてください。',
+    clipImportTitle: '読み込み（今のメモを上書き）',
+    clipPickFile: 'ファイル選択',
+    clipPastePh: 'バックアップJSONをここに貼り付けてもOK',
+    clipImportBtn: '読み込む',
+    clipImportConfirm: '{n}件のメモを読み込みます。今の{m}件は置き換わります。',
+    clipImportOk: '上書きする',
+    clipImportDone: '{n}件のメモを読み込みました',
+    clipImportBad: 'バックアップ形式が正しくありません',
+    clipImportEmpty: '読み込めるメモがありません',
+    clipJsonCopied: 'バックアップJSONをコピーしました',
+    clipNothingExport: '書き出すメモがありません',
+    clipExportDone: 'バックアップファイルを作成しました',
+    clipCancel: 'キャンセル',
+    clipClose: '閉じる',
+    langTitle: '言語を選ぶ',
+    footNote: 'ログイン・サーバー不要 · すべてこの端末に保存 · 個人情報0'
+  };
+
+  STR.zh = {
+    appName: '信息压缩夹',
+    tagline: '长文压3行 · A/B 对比 · 3秒剪藏',
+    langLabel: '语言',
+    tabsLabel: '功能标签',
+    themeToLight: '切换到浅色模式',
+    themeToDark: '切换到深色模式',
+    tabComp: '3行压缩',
+    tabCmp: 'A/B 对比',
+    tabClip: '3秒剪藏',
+    exLabel: '一键试用示例',
+    exGrant: '青年补贴公告示例',
+    exLease: '租房特约示例',
+    clear: '清空',
+    compInputLabel: '粘贴公告、合同或新闻',
+    compPlaceholder: '粘贴公告、合同或新闻，立刻拆成核心3行、待办和陷阱。',
+    compRun: '立即压缩',
+    compChars: '{n}字',
+    compPct: '压缩 {p}%',
+    compTruncated: '内容较长，只分析了前12,000字。',
+    compEmptyTitle: '还没有整理内容',
+    compEmptyDesc: '点上面的示例，或粘贴公告、合同、新闻试试。',
+    resSummary: '核心3行',
+    resActions: '现在要做',
+    resTraps: '漏掉就吃亏 · 陷阱',
+    factDate: '截止·期限',
+    factAmount: '金额',
+    noActions: '没有找到明确的行动项。请核对原文中的日期和金额。',
+    noTraps: '没有发现明显的陷阱关键词。原文里的“但/除外”句子仍要自己核对。',
+    trapHigh: '高风险',
+    trapMid: '注意',
+    aiBtn: '交给 AI 深入分析',
+    aiCopied: '已复制提示词，请粘贴到 ChatGPT 或 Gemini。',
+    aiCopyFail: '复制被拦截了。请长按提示词窗口里的文字手动复制。',
+    aiPromptIntro: '下面这段话我在信息压缩夹里做了初步整理。请再深入分析：遗漏的陷阱、例外条件和必须做的事。',
+    aiPromptSrc: '原文',
+    aiPromptSum: '核心',
+    aiPromptAct: '待办',
+    aiPromptTrap: '陷阱',
+    compDisclaimer: '这是基于规则的初步整理。合同、补贴条件请务必对照原文和官方渠道确认。',
+    vizSrc: '原文',
+    vizKey: '核心',
+    vizAct: '待办',
+    vizTrap: '陷阱',
+    trap_dup: '不可重复领取',
+    tip_dup: '与其他补贴重叠时，其中一项可能被停发。',
+    trap_auto: '自动续费·扣款',
+    tip_auto: '未在期限前取消，就会自动扣款或续期。',
+    trap_penalty: '违约金·解约费',
+    tip_penalty: '中途退出可能要付剩余费用或违约金。',
+    trap_fee: '另付手续费·税费',
+    tip_fee: '标价之外可能还要加手续费或税费。',
+    trap_refund: '不可退款',
+    tip_refund: '付款后难以退回，付钱前请务必确认。',
+    trap_clawback: '追回补贴',
+    tip_clawback: '违反条件或重复领取，需要退回已领的钱。',
+    trap_except: '例外·排除条件',
+    tip_except: '若符合“但/除外”后的条件，就不在范围内。',
+    trap_restore: '恢复原状·赔偿',
+    tip_restore: '拆改过的部分可能需要自费恢复。',
+    trap_late: '逾期即停',
+    tip_late: '未在期限内提交，补贴会停发或资格被取消。',
+    trap_burden: '费用转嫁',
+    tip_burden: '标价之外可能多出费用，或对方把负担转给你。',
+    trap_deposit: '押金风险',
+    tip_deposit: '想拿回押金，请保留转账记录、照片等证据。',
+    trap_consent: '个人信息·营销同意',
+    tip_consent: '同意后信息可能被提供给别处或收到推销。',
+    cmpPresetStayShort: '住宿 A vs B',
+    cmpPresetAcademyShort: '培训 A vs B',
+    cmpNew: '重新开始',
+    cmpOptLabel: '选项 {L}',
+    cmpOptName: '选项 {L} 名称',
+    cmpNamePh: '例：住宿 A',
+    cmpPrice: '价格（数字）',
+    cmpTime: '时间（分钟）',
+    cmpPros: '优点（逗号分隔）',
+    cmpCons: '缺点（逗号分隔）',
+    cmpPricePh: '65000',
+    cmpTimePh: '12',
+    cmpProsPh: '安静、含早餐',
+    cmpConsPh: '离车站远、吵',
+    cmpRemove: '删除选项 {L}',
+    cmpAdd: '添加选项（最多4个）',
+    cmpWeights: '优先级权重',
+    cmpWeightsHint: '0 = 忽略 · 5 = 最优先',
+    cmpWPrice: '价格',
+    cmpWTime: '时间',
+    cmpWPros: '优点',
+    cmpWCons: '缺点少',
+    critPrice: '价格',
+    critTime: '时间',
+    critPros: '优点',
+    critCons: '缺点少',
+    cmpRecTitle: '现在最适合你的选择',
+    cmpWinnerName: '推荐：{name}',
+    cmpGap: '领先第2名 {name} {gap} 分',
+    cmpTieGap: '{a} · {b} 同分',
+    cmpScore: '综合得分',
+    cmpTable: '一眼对比表',
+    rowPrice: '价格',
+    rowTime: '时间',
+    rowPros: '优点',
+    rowCons: '缺点',
+    rowTotal: '综合',
+    cmpSensTitle: '只看一项的话？',
+    cmpSens: '只看{crit} → {name}',
+    cmpScoreNote: '分数是把输入换算成0～100的参考值。优点和缺点按条目数量计算。',
+    cmpNeedFill: '请为两个选项填写名称，并填上价格、时间。',
+    cmpWeightsZero: '权重全为0，已按4项标准平均计算。',
+    reasonLead: '{name} — 在{c1}、{c2}占优 · 综合 {total} 分第一',
+    reasonLeadOne: '{name} — 在{c1}占优 · 综合 {total} 分第一',
+    reasonLeadZero: '{name} — 各项接近，综合 {total} 分第一',
+    reasonTradeoff: '不过只看{rcrit}，{rname} 更优。降低{wcrit}权重可能反转。',
+    reasonTradeoff2: '{rname} 在{rcrit}更好，但综合各项 {name} 更高。',
+    reasonClose: '领先第2名 {gap} 分 — 调整{wcrit}权重可能改变排名。',
+    reasonSolid: '领先第2名 {gap} 分，优势较稳。',
+    reasonTie: '两者同为 {total} 分 — 在最看重的{wcrit}上 {who} 占优。',
+    reasonTieEven: '两个选项完全相同，换个权重试试。',
+    clipInputLabel: '输入链接或备忘',
+    clipPh: '粘贴链接或备忘（例：公告链接、待办事项）',
+    clipAdd: '收进',
+    clipAutoHint: '自动识别链接 · 自动分类',
+    clipCatTodo: '待办',
+    clipCatMoney: '钱·补贴',
+    clipCatStudy: '学习',
+    clipCatEtc: '其他',
+    clipAdded: '已收进！自动分类 → {cat}',
+    clipFilterAll: '全部 {n}',
+    clipFilterFav: '⭐ 收藏 {n}',
+    clipPinAria: '置顶收藏：{text}',
+    clipUnpinAria: '取消置顶：{text}',
+    clipCheckAria: '标为完成：{text}',
+    clipUncheckAria: '取消完成：{text}',
+    clipDelAria: '删除：{text}',
+    clipCatAria: '更改分类：{text}',
+    clipLinkAria: '打开链接：{url}',
+    clipSampleTag: '示例',
+    clipEmptyTitle: '还没有收进的备忘',
+    clipEmptyDesc: '在上面粘贴链接或备忘，点［＋ 收进］就会自动分类。',
+    clipNoMatch: '此筛选下没有备忘。',
+    clipStatsTotal: '已收备忘',
+    clipStatsDone: '已完成 {d}/{t}',
+    clipStatsFav: '⭐ {n}',
+    clipSampleHint: '示例备忘可以删掉，也可以直接用。',
+    clipDeleted: '已删除备忘',
+    clipUndo: '撤销',
+    clipRestored: '已恢复',
+    clipPinned: '已置顶收藏',
+    clipUnpinned: '已取消置顶',
+    clipBackup: '备份·恢复',
+    clipBackupTitle: '备份·恢复（无需登录）',
+    clipBackupNote: 'JSON 里只有备忘内容，没有任何个人信息。',
+    clipExport: '保存 JSON 文件',
+    clipCopyJson: '复制 JSON',
+    clipShowJson: '查看 JSON',
+    clipLongPressHint: '长按下面的文字，全选后复制。',
+    clipImportTitle: '导入（会覆盖当前备忘）',
+    clipPickFile: '选择文件',
+    clipPastePh: '也可以把备份 JSON 粘贴到这里',
+    clipImportBtn: '导入',
+    clipImportConfirm: '将导入 {n} 条备忘，现有的 {m} 条会被替换。',
+    clipImportOk: '覆盖',
+    clipImportDone: '已导入 {n} 条备忘',
+    clipImportBad: '备份格式不正确',
+    clipImportEmpty: '没有可导入的备忘',
+    clipJsonCopied: '已复制备份 JSON',
+    clipNothingExport: '没有可导出的备忘',
+    clipExportDone: '已生成备份文件',
+    clipCancel: '取消',
+    clipClose: '关闭',
+    langTitle: '选择语言',
+    footNote: '无需登录和服务器 · 所有内容仅存于本机 · 零个人信息'
+  };
+
+  var EXAMPLES = {
+    ko: {
+      grant: '[예시] 2027 청년 구직활동 지원금 참여자 모집 공고\n\n1. 지원 대상: 만 19~34세 미취업 청년으로, 가구 중위소득 120% 이하인 사람.\n2. 신청 기간: 2027년 1월 5일 9시 ~ 1월 26일 18시까지.\n3. 지원 내용: 월 50만 원씩 최대 6개월, 총 300만 원을 구직활동비로 지급합니다.\n4. 신청 방법: 온라인 신청 후 2주 내에 주민등록등본과 신분증 사본을 제출해야 합니다.\n5. 단, 국민취업지원제도와 중복 수급은 불가합니다.\n6. 참여자는 매월 1회 구직활동 보고서를 제출해야 하며, 기한 내 미제출 시 지원이 중단됩니다.\n7. 허위 서류 제출 또는 중도 포기 시 지급받은 지원금은 전액 환수됩니다.\n8. 온라인 신청이 어려우면 거주지 읍·면·동 행정복지센터를 방문해 신청서를 작성해야 합니다.\n9. 문의: 고용복지+센터 또는 대표전화 1350.',
+      lease: '[예시] 원룸 임대차 계약 특약사항\n\n1. 보증금 500만 원, 월세 50만 원이며 관리비 7만 원과 부가세는 별도입니다.\n2. 계약 기간은 12개월이고, 만료 1개월 전까지 통지하지 않으면 자동 연장됩니다.\n3. 중도 해지 시 잔여 기간의 월세 전액을 위약금으로 지급해야 합니다.\n4. 반려동물을 키우면 추가 청소비 30만 원과 원상복구 비용이 발생합니다.\n5. 월세는 매월 25일까지 자동이체로 납부해야 하며, 3회 연체 시 계약이 해지됩니다.\n6. 단, 집주인 사정으로 계약을 해지할 경우 2개월 치 월세만 보상합니다.\n7. 수리 요청은 입주 후 7일 이내에 서면으로 접수해야 하며, 이후 수리는 임차인이 부담합니다.\n8. 계약금 입금 후에는 환불이 불가합니다.'
+    },
+    en: {
+      grant: '[Sample] 2027 Youth Job-Seeking Grant — Call for Participants\n\n1. Who: unemployed young people aged 19-34 with household income at or below 120% of the median.\n2. Application period: January 5, 2027, 9:00 - January 26, 2027, 18:00.\n3. Benefit: 500,000 won per month for up to 6 months, 3,000,000 won in total, paid for job-seeking costs.\n4. How to apply: apply online, then submit a copy of your resident register and ID within 2 weeks.\n5. However, no duplicate benefits: you cannot claim this together with the National Employment Support Program.\n6. Participants must submit a monthly job-search report; support stops if it is not submitted on time.\n7. If you submit false documents or drop out early, the full amount paid will be clawed back.\n8. If applying online is difficult, visit your local community center to fill in the application form.\n9. Questions: call 1350 or your local employment center.',
+      lease: '[Sample] Studio Lease — Special Terms\n\n1. Deposit 5,000,000 won; monthly rent 500,000 won; a maintenance fee of 70,000 won and VAT are charged separately.\n2. The term is 12 months, and it auto-renews unless you give notice at least 1 month before it ends.\n3. If you end the lease early, you must pay the remaining rent for the full term as a penalty.\n4. If you keep a pet, an extra cleaning fee of 300,000 won and restoration costs apply.\n5. Rent is paid by automatic transfer by the 25th of each month; after 3 late payments the lease is terminated.\n6. However, if the landlord ends the lease, only 2 months of rent is paid as compensation.\n7. Repair requests must be submitted in writing within 7 days after move-in; after that, repairs are at the tenant\'s cost.\n8. Once the deposit is paid, it is non-refundable.'
+    },
+    ja: {
+      grant: '【例】2027年度 若者就職活動給付金 募集案内\n\n1. 対象：19〜34歳の未就職の方で、世帯所得が中央値の120%以下の方。\n2. 申請期間：2027年1月5日 9時〜1月26日 18時まで。\n3. 給付内容：月5万円を最大6か月、合計30万円を就職活動費として支給します。\n4. 申請方法：オンライン申請後、2週間以内に住民票と身分証明書の写しを提出してください。\n5. ただし、国民雇用支援制度との併給は不可です。\n6. 参加者は毎月1回、就職活動報告書を提出する必要があり、期限内に未提出の場合は給付が停止されます。\n7. 虚偽の書類を提出した場合や途中で辞めた場合、支給された給付金は全額返還されます。\n8. オンライン申請が難しい場合は、居住地の窓口を訪問し申請書を作成してください。\n9. お問い合わせ：代表電話 1350 または最寄りの雇用支援窓口。',
+      lease: '【例】ワンルーム賃貸契約 特約事項\n\n1. 敷金50万円、家賃5万円、管理費7千円と消費税は別途です。\n2. 契約期間は12か月で、満了1か月前までに通知しない場合は自動更新されます。\n3. 途中解約の場合は、残期間の家賃全額を違約金として支払う必要があります。\n4. ペットを飼う場合は、追加清掃費3万円と原状回復費用が発生します。\n5. 家賃は毎月25日までに口座振替で支払う必要があり、3回延滞すると契約が解除されます。\n6. ただし、大家の事情で契約を解除する場合、家賃2か月分のみ補償します。\n7. 修繕の依頼は入居後7日以内に書面で提出する必要があり、それ以降の修繕は入居者の負担となります。\n8. 契約金の入金後は、返金不可です。'
+    },
+    zh: {
+      grant: '【示例】2027年青年求职补贴申请公告\n\n1. 申请对象：19～34岁未就业青年，且家庭收入不超过中位数收入的120%。\n2. 申请时间：2027年1月5日9时 至 1月26日18时截止。\n3. 补贴内容：每月50万韩元，最长6个月，合计300万韩元，用于求职活动。\n4. 申请方式：线上申请后，须在2周内提交居民登记簿和身份证复印件。\n5. 但不可与国民就业支援制度重复领取。\n6. 参与者须每月提交一次求职活动报告，逾期未提交将停止发放补贴。\n7. 如提交虚假材料或中途退出，已领取的补贴将全额追回。\n8. 线上申请有困难时，可前往居住地行政福利中心填写申请表。\n9. 咨询电话：1350 或当地就业支援中心。',
+      lease: '【示例】单间租房合同 特约条款\n\n1. 押金500万韩元，月租50万韩元，管理费7万韩元和增值税另计。\n2. 合同期为12个月，到期前1个月未通知则自动续约。\n3. 中途解约时，须按违约金支付剩余期间的全部租金。\n4. 如饲养宠物，需另付30万韩元清洁费和恢复原状费用。\n5. 房租须在每月25日前通过自动转账缴纳，逾期3次合同将被解除。\n6. 但若因房东原因解除合同，仅补偿2个月房租。\n7. 维修申请须在入住后7天内以书面形式提交，之后的维修费用由租客承担。\n8. 押金入账后不予退款。'
+    }
+  };
+
+  var CMP_PRESETS = {
+    ko: {
+      stay: {
+        weights: [4, 3, 3, 4],
+        opts: [
+          { name: '숙소 A · 역 10분', price: '65000', time: '12', pros: '조용한 골목, 조식 포함, 주방 있음', cons: '역까지 도보 12분, 엘리베이터 없음' },
+          { name: '숙소 B · 역 앞', price: '89000', time: '2', pros: '역 바로 앞, 24시 체크인, 깨끗한 욕실', cons: '가격 높음, 소음 있음, 조식 없음' }
+        ]
+      },
+      academy: {
+        weights: [5, 2, 3, 3],
+        opts: [
+          { name: '학원 A · 주말반', price: '190000', time: '40', pros: '저렴함, 주말 수업, 녹화 강의', cons: '왕복 40분, 답변 느림' },
+          { name: '학원 B · 역 앞', price: '260000', time: '10', pros: '역 앞, 소수 정예, 즉시 피드백', cons: '비쌈, 평일 저녁만' }
+        ]
+      }
+    },
+    en: {
+      stay: {
+        weights: [4, 3, 3, 4],
+        opts: [
+          { name: 'Lodging A · 10 min walk', price: '65000', time: '12', pros: 'quiet lane, breakfast included, kitchen', cons: '12-min walk to station, no elevator' },
+          { name: 'Lodging B · by the station', price: '89000', time: '2', pros: 'right at the station, 24h check-in, clean bath', cons: 'pricey, noisy, no breakfast' }
+        ]
+      },
+      academy: {
+        weights: [5, 2, 3, 3],
+        opts: [
+          { name: 'Academy A · weekend', price: '190000', time: '40', pros: 'cheap, weekend classes, recorded lectures', cons: '40-min round trip, slow replies' },
+          { name: 'Academy B · by the station', price: '260000', time: '10', pros: 'near station, small classes, fast feedback', cons: 'expensive, weekday evenings only' }
+        ]
+      }
+    },
+    ja: {
+      stay: {
+        weights: [4, 3, 3, 4],
+        opts: [
+          { name: '宿 A・駅10分', price: '65000', time: '12', pros: '静かな路地, 朝食付き, キッチンあり', cons: '駅まで徒歩12分, エレベーターなし' },
+          { name: '宿 B・駅前', price: '89000', time: '2', pros: '駅すぐ, 24時間チェックイン, 清潔な浴室', cons: '割高, 騒音あり, 朝食なし' }
+        ]
+      },
+      academy: {
+        weights: [5, 2, 3, 3],
+        opts: [
+          { name: '塾 A・週末クラス', price: '190000', time: '40', pros: '安い, 週末授業, 録画あり', cons: '往復40分, 返信が遅い' },
+          { name: '塾 B・駅前', price: '260000', time: '10', pros: '駅前, 少人数, 即時フィードバック', cons: '高い, 平日夜のみ' }
+        ]
+      }
+    },
+    zh: {
+      stay: {
+        weights: [4, 3, 3, 4],
+        opts: [
+          { name: '住宿 A · 距站10分钟', price: '65000', time: '12', pros: '小巷安静, 含早餐, 有厨房', cons: '步行到站12分钟, 没电梯' },
+          { name: '住宿 B · 车站旁', price: '89000', time: '2', pros: '就在车站旁, 24小时入住, 浴室干净', cons: '价格高, 有噪音, 不含早餐' }
+        ]
+      },
+      academy: {
+        weights: [5, 2, 3, 3],
+        opts: [
+          { name: '培训 A · 周末班', price: '190000', time: '40', pros: '便宜, 周末上课, 有录播', cons: '往返40分钟, 回复慢' },
+          { name: '培训 B · 车站旁', price: '260000', time: '10', pros: '车站旁, 小班, 即时反馈', cons: '贵, 仅平日晚上' }
+        ]
+      }
+    }
+  };
+
+  var SEED_NOTES = {
+    ko: [
+      '전기기능사 필기 원서 접수 마감일 확인하기',
+      '청년 지원금 신청 서류 준비 — 등본, 신분증',
+      'https://www.q-net.or.kr — 기사 필기 시험 일정 확인',
+      '동네 빵집 후기 적어 두기'
+    ],
+    en: [
+      'Check the deadline for the Electrical Craftsman written exam registration',
+      'Prepare documents for the youth grant application — register copy, ID',
+      'https://www.q-net.or.kr — check the engineer written exam schedule',
+      'Jot down a line about the neighborhood bakery'
+    ],
+    ja: [
+      '電気工事士の筆記試験 申込締切を確認する',
+      '若者給付金の申請書類を準備 — 住民票、身分証明書',
+      'https://www.q-net.or.kr — 筆記試験の日程を確認',
+      '近所のパン屋の感想をメモ'
+    ],
+    zh: [
+      '确认电工笔试报名截止日期',
+      '准备青年补贴申请材料 — 户籍誊本、身份证',
+      'https://www.q-net.or.kr — 查看笔试考试日程',
+      '记下附近面包店的评价'
+    ]
+  };
+
+  var PROMPT_STATIC = {
+    ko: '정보 압축 클리퍼에 저장한 글(io.comp.text)을 더 깊게 분석해줘: 3줄 요약, 꼭 할 일, 놓친 함정·예외를 짚어줘.',
+    en: 'Dig deeper into the text saved in my Info Clipper (io.comp.text): 3 key lines, must-do actions, all hidden traps.',
+    ja: '情報クリッパーに保存した文章(io.comp.text)を詳しく分析して：要点3行、必ずやること、見落とすと損な落とし穴・例外条件を教えて。',
+    zh: '请深入分析我保存在信息压缩夹里的文字（io.comp.text）：核心3行、必做事项，以及所有陷阱和例外条件。'
+  };
+
+  var I = {
+    LANGS: LANGS,
+    LANG_NAME: LANG_NAME,
+    LANG_SHORT: LANG_SHORT,
+    STR: STR,
+    EXAMPLES: EXAMPLES,
+    CMP_PRESETS: CMP_PRESETS,
+    SEED_NOTES: SEED_NOTES,
+    PROMPT_STATIC: PROMPT_STATIC
+  };
+
+  root.IOI18N = I;
+  if (typeof module !== 'undefined' && module.exports) module.exports = I;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* 정보 압축 클리퍼 — 규칙 엔진 (외부 요청 0, 순수 함수)
+   1) analyzeText(text)   : 핵심 3줄 · 할 일 · 함정 · 날짜/금액 추출
+   2) analyzeCompare(...) : A vs B(2~4개) 종합 점수 · 추천 근거 · 민감도
+   3) classifyNote(text)  : 메모 자동 분류(할 일/돈·지원금/공부/기타)
+*/
+(function (root) {
+  'use strict';
+
+  /* ---------------- 함정 키워드 정의 ---------------- */
+  var TRAP_DEFS = [
+    { id: 'dup', risk: 'high', re: /(중복\s*(?:수급|지원|참여|신청|수혜|혜택)?\s*(?:은|는|이|가)?\s*(?:불가|안\s*됨|안\s*되|제외)|중복\s*불가|double[- ]?dip|(?:cannot|can't|can\s*not|not)\s+(?:be\s+)?(?:combined|received\s+together|claimed\s+together|claimed\s+as\s+well)|no\s+(?:duplicate|double)|duplicate\s+(?:benefits?|support|grants?)|(?:cannot|can't|may\s+not)\s+(?:receive|claim)\s+.{0,60}\btogether|併給(?:は)?不可|併用(?:は)?不可|重複(?:不可|受給)|不可.{0,8}重复|不能.{0,8}重复|不得.{0,8}重复|重复(?:领取|享受|申领))/i },
+    { id: 'penalty', risk: 'high', re: /(위약금|위약(?!\s*없)|손해\s*배상|penalty|forfeit(?:ure)?|early\s+termination\s+fee|違約金|违约金|违约)/i },
+    { id: 'clawback', risk: 'high', re: /(환수|회수|추징|claw(?:ed)?\s*back|recoup(?:ment)?|recover(?:ed|y)?\s+(?:the\s+)?(?:full|paid|grant|amount)|must\s+be\s+returned|返還|追缴|追回|收回)/i },
+    { id: 'refund', risk: 'high', re: /(환불\s*(?:이|은|는)?\s*(?:불가|되지|안\s*되|어렵|불허)|반환\s*불가|non[- ]?refundable|no\s+refund|not\s+refundable|cannot\s+be\s+refunded|返金(?:は)?不可|返金でき|不予退款|不可退|不退款|概不退款)/i },
+    { id: 'auto', risk: 'mid', re: /(자동\s*(?:결제|갱신|연장|재결제|갱신\s*결제)|auto[- ]?renew(?:s|al)?|automatically\s+renew|auto[- ]?extend|automatic\s+renewal|renews?\s+automatically|自動更新|自動延長|自动续费|自动续约|自动续订|自动扣款|自动延期)/i },
+    { id: 'fee', risk: 'mid', re: /(수수료|부가세|부가가치세|별도\s*(?:입니다|로\s*(?:부과|청구|결제|납부)|부과|청구|결제)|charged\s+separately|plus\s+VAT|VAT\s+(?:is\s+)?(?:not\s+included|separately|excluded)|service\s+charge|handling\s+fee|booking\s+fee|extra\s+fee|additional\s+fee|手数料|別途|消費税|手续费|另计|另付|额外费|服务费|增值税)/i },
+    { id: 'restore', risk: 'mid', re: /(원상\s*복구|원상복원|훼손|파손|restor(?:e|ation)\s+(?:cost|fee|the)|damages?|原状回復|原状恢复|恢复原状|损坏|赔偿)/i },
+    { id: 'late', risk: 'mid', re: /(연체|미제출|미이행|미참여|기한\s*(?:내|을)?\s*(?:미|넘|놓)|지원\s*(?:이|은)?\s*(?:중단|정지|중지|끊)|지급\s*(?:이|은)?\s*(?:중단|정지|중지)|자격\s*(?:상실|박탈|소멸)|(?:late|overdue)\s+(?:payment|fee|charge)s?|not\s+(?:be\s+)?(?:submitted|paid)\s+on\s+time|fail(?:ure|s)?\s+to\s+(?:submit|pay|report|attend)|miss(?:ed|ing)?\s+the\s+deadline|support\s+(?:stops|ends|is\s+cut)|forfeit|延滞|未提出|期限内に.{0,14}(?:ない|遅)|給付\s*(?:が|は)?\s*停止|逾期|未提交|未按|停止发放|暂停发放|资格(?:取消|失效)|丧失资格)/i },
+    { id: 'burden', risk: 'mid', re: /(부담\s*(?:합니다|해야|된다|됩니다|입니다|한다|해요|됨)|at\s+(?:your|the\s+tenant['’]?s|the\s+customer['’]?s|the\s+buyer['’]?s|my)\s+(?:own\s+)?(?:cost|expense)|(?:tenant|renter|customer|buyer)['’]?s?\s+(?:cost|expense)|自己負担|入居者の負担|負担となります|負担になります|由.{0,6}承担|自行承担|自行负担)/i },
+    { id: 'except', risk: 'mid', re: /(^\s*(?:단|다만)\s*[,，]?|[,.;]\s*(?:단|다만)\s*,|(?:^|\s)however\b|(?:^|\s)but\b|(?:^|\s)unless\b|\bexcept\s+(?:for|that)\b|ただし|但し|不过|但是|除非|(?:^|[，。；;\s])但(?:是|若|如|凡)?|但[，,])/i },
+    { id: 'deposit', risk: 'mid', re: /((?:보증금|예치금|계약금|중도금)\s*(?:은|는|이|가)?\s*(?:돌려|반환|환불|못\s*받|유의)|deposit\s+(?:is\s+)?(?:non|forfeit|at\s+risk|not\s+refund)|non[- ]?refundable\s+deposit|保証金.{0,8}(?:返還|没収)|敷金.{0,8}(?:返還|没収)|押金.{0,8}(?:不退|没收|不返))/i },
+    { id: 'consent', risk: 'mid', re: /(개인\s*정보.{0,10}(?:제공|동의|이용)|제3자\s*제공|마케팅\s*(?:수신|동의|정보)|third[- ]?party\s+(?:sharing|marketing)|marketing\s+(?:consent|messages?|emails?|calls?)|opt[- ]?out|個人情報.{0,8}(?:提供|同意)|第三者提供|マーケティング|个人信息.{0,8}(?:提供|同意)|第三方提供|营销(?:信息|短信|电话|同意)|同意.{0,6}(?:提供|使用))/i }
+  ];
+
+  /* 행동 체크리스트에서 빼는 무거운 함정 (지원금 환수·위약금·환불불가·중복불가 문장은 '할 일'이 아님) */
+  var HARD_NO_ACTION = ['dup', 'penalty', 'clawback', 'refund'];
+
+  /* ---------------- 행동 키워드 ---------------- */
+  var ACT_KW = [
+    '신청', '제출', '준비', '확인', '등록', '납부', '결제', '방문', '작성', '서명', '보고', '수령', '예약', '전화', '문의', '통지', '이체', '보관', '발급', '갱신', '참여', '입력', '첨부', '신고', '납입', '예치', '챙기', '접수', '회신', '답변', '제보',
+    'submit', 'submitted', 'submitting', 'prepare', 'check', 'register', 'pay', 'visit', 'fill', 'sign', 'report', 'pick up', 'book', 'call', 'notify', 'cancel', 'renew', 'download', 'upload', 'bring', 'send', 'provide', 'confirm', 'complete', 'file', 'contact', 'enroll', 'reply', 'claim', 'give notice', 'request',
+    '申請', '提出', '準備', '確認', '登録', '納付', '支払', '訪問', '作成', '署名', '報告', '受取', '予約', '電話', '連絡', '解約', '通知', '発行', '参加', '入力', '添付', '申告', '申し込', '依頼',
+    '申请', '提交', '准备', '确认', '登记', '缴纳', '支付', '访问', '填写', '签署', '报告', '领取', '预约', '电话', '联系', '取消', '通知', '开具', '参加', '输入', '附上', '申报', '咨询'
+  ];
+
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  var ACT_PATS = ACT_KW.map(function (k) {
+    if (/^[a-z ]+$/i.test(k)) return new RegExp('\\b' + escRe(k) + '\\b', 'i');
+    return new RegExp(escRe(k));
+  });
+  var RAW_ACT_PATS = [
+    /\bappl(?:y|ying)\s+(?:online|for|by|now|here|to\s+the|at)\b/i
+  ];
+  function actionHit(s) {
+    for (var i = 0; i < ACT_PATS.length; i++) { if (ACT_PATS[i].test(s)) return true; }
+    for (var j = 0; j < RAW_ACT_PATS.length; j++) { if (RAW_ACT_PATS[j].test(s)) return true; }
+    return false;
+  }
+
+  /* 핵심 3줄 점수에 가산하는 핵심어 */
+  var KEY_RE = /(지원|지급|대상|모집|기간|마감|신청|보증금|월세|관리비|가격|비용|급여|혜택|조건|계약|임대|월급|수당|보조금|환급|요금|할인|이자|한도|grant|support|benefit|eligible|application|deadline|period|deposit|rent|fee|price|salary|cost|wage|subsidy|contract|lease|income|refund|discount|loan|rate|auto[- ]?renew\w*|renew\w*|notice|term|対象|支給|支援|申請|期間|締切|家賃|保証金|価格|費用|給付|契約|収入|給料|料金|割引|更新|通知|补贴|补助|申请|期限|截止|押金|月租|房租|价格|费用|工资|合同|收入|优惠|税率|续约|续费|通知)/i;
+
+  var LABEL_LINE_RE = /^\s*[^:：]{1,14}[:：]\s*/;
+  var PROC_LABEL_RE = /(how\s*to|method|procedure|방법|절차|手順|方法|方式|流程|手续)/i;
+  var NECESSITY_RE = /(해야|하세요|주세요|십시오|필요|필수|반드시|권장|must|should|need to|please|required|be sure to|make sure|必要|してください|必ず|して下さい|必须|需要|须|务必|应当|应该|请(?:在|于|先|您|按|把|将|及时|仔细|务必))/i;
+
+  /* ---------------- 날짜·금액 패턴 ---------------- */
+  var DATE_PATS = [
+    /\d{4}\s*년\s*\d{1,2}\s*월\s*\d{1,2}\s*일(?:\s*\d{1,2}\s*시(?:\s*\d{1,2}\s*분)?)?(?:\s*까지)?/g,
+    /\d{1,2}\s*월\s*\d{1,2}\s*일(?:\s*\d{1,2}\s*시(?:\s*\d{1,2}\s*분)?)?(?:\s*까지)?/g,
+    /\d{4}\s*년\s*\d{1,2}\s*월/g,
+    /\d{4}[.\-/]\s*\d{1,2}[.\-/]\s*\d{1,2}\.?/g,
+    /(?:매월|매달)\s*\d{1,2}\s*일/g,
+    /\d+\s*(?:주|개월|일|시간|년)\s*(?:내에|내|이내|까지|후|전까지)/g,
+    /(?:만료|만기|계약\s*종료|입주)\s*(?:후\s*)?\d+\s*(?:개월|주|일)\s*(?:전|후|이내|까지)/g,
+    /\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t|tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+\d{1,2}(?:,?\s*\d{4})?(?:,\s*\d{1,2}:\d{2})?/gi,
+    /\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/g,
+    /\b(?:within|by|before|until|after|in)\s+\d+\s+(?:business\s+|working\s+)?(?:days?|weeks?|months?|hours?|years?)\b/gi,
+    /\b\d+\s+(?:business\s+|working\s+)?(?:days?|weeks?|months?|hours?|years?)\s+(?:in\s+advance|prior|before|after|from)\b/gi,
+    /\b(?:by\s+)?the\s+\d{1,2}(?:st|nd|rd|th)?\s+of\s+each\s+month\b/gi,
+    /\b(?:each|every)\s+month\s+on\s+(?:the\s+)?\d{1,2}(?:st|nd|rd|th)?\b/gi,
+    /\d{4}年\d{1,2}月\d{1,2}日(?:\s*\d{1,2}[时時](?:\s*\d{1,2}分)?)?/g,
+    /\d{1,2}月\d{1,2}日(?:\s*\d{1,2}[时時](?:\s*\d{1,2}分)?)?(?:\s*(?:까지|まで|截止))?/g,
+    /(?:毎月|每月)\d{1,2}[日号]/g,
+    /\d+\s*(?:週間|か月|ヶ月|カ月|日|時間|年)\s*(?:以内|まで|前|後)/g,
+    /\d+\s*(?:个?工作日|周|天|个月|小时|年)\s*(?:内|以内|之前|前|后|截止)/g,
+    /(?:到期|届满|入住)\s*前?\s*\d+\s*个?(?:月|日|天)(?:内|前)?/g
+  ];
+
+  var AMT_PATS = [
+    /\d[\d,.]*\s*(?:만|천|백|억)?\s*원/g,
+    /₩\s?\d[\d,]*(?:\.\d+)?/g,
+    /\$\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:million|billion|k))?/gi,
+    /\d[\d,]*(?:\.\d+)?\s*(?:万|億|亿|千)?\s*(?:円|元|块|塊|韩元|韩币|원|ウォン)/g,
+    /\d[\d,]*(?:\.\d+)?\s*(?:won|KRW|USD|dollars?|yen|JPY|CNY|RMB|yuan)\b/gi,
+    /(?:€|£)\s?\d[\d,]*(?:\.\d+)?/g
+  ];
+
+  function collectMatches(text, patterns, max) {
+    var found = [];
+    for (var pi = 0; pi < patterns.length; pi++) {
+      var re = new RegExp(patterns[pi].source, patterns[pi].flags);
+      var m, guard = 0;
+      while ((m = re.exec(text)) !== null && guard < 400) {
+        guard++;
+        if (!m[0]) { re.lastIndex++; continue; }
+        var t = m[0].replace(/\s+/g, ' ').trim();
+        if (t) found.push({ s: m.index, e: m.index + m[0].length, t: t });
+      }
+    }
+    found.sort(function (a, b) { return a.s - b.s || (b.e - b.s) - (a.e - a.s); });
+    var picked = [];
+    for (var i = 0; i < found.length; i++) {
+      var f = found[i], overlap = false;
+      for (var j = 0; j < picked.length; j++) {
+        if (f.s < picked[j].e && f.e > picked[j].s) { overlap = true; break; }
+      }
+      if (overlap) continue;
+      if (picked.some(function (p) { return p.t === f.t; })) continue;
+      if (/^\d+$/.test(f.t)) continue;
+      picked.push(f);
+    }
+    picked.sort(function (a, b) { return a.s - b.s; });
+    return picked.slice(0, max);
+  }
+
+  function extractFacts(text) {
+    var d = collectMatches(text, DATE_PATS, 6).map(function (x) { return x.t; });
+    var a = collectMatches(text, AMT_PATS, 6).map(function (x) { return x.t; });
+    return { dates: d, amounts: a };
+  }
+  function factSpans(text) {
+    var d = collectMatches(text, DATE_PATS, 30).map(function (x) { return { s: x.s, e: x.e, c: 'd' }; });
+    var a = collectMatches(text, AMT_PATS, 30).map(function (x) { return { s: x.s, e: x.e, c: 'a' }; });
+    return d.concat(a).sort(function (p, q) { return p.s - q.s || q.e - p.e; });
+  }
+
+  /* ---------------- 문장 분리 ---------------- */
+  function splitSentences(text) {
+    var out = [];
+    var norm = String(text || '').replace(/\r\n?/g, '\n');
+    var lines = norm.split('\n');
+    for (var li = 0; li < lines.length; li++) {
+      var line = lines[li].replace(/[ \t\u00a0]+/g, ' ').trim();
+      if (!line) continue;
+      line = line.replace(/^(?:[-–—•·*▪◦●]\s+|\d{1,2}[.)]\s+|[①②③④⑤⑥⑦⑧⑨⑩]\s*|[\[(]\d{1,2}[\])]\s*)/, '').trim();
+      if (!line) continue;
+      var buf = '';
+      for (var i = 0; i < line.length; i++) {
+        var ch = line[i];
+        buf += ch;
+        var boundary = false;
+        if (ch === '。' || ch === '！' || ch === '？') boundary = true;
+        else if (ch === '.' || ch === '!' || ch === '?') {
+          var nx = line[i + 1];
+          if (nx === undefined || nx === ' ' || nx === '\t') boundary = true;
+        }
+        if (boundary) {
+          var t = buf.trim();
+          if (t && !/^[.!?。！？]+$/.test(t)) out.push(t);
+          buf = '';
+        }
+      }
+      var rest = buf.trim();
+      if (rest) out.push(rest);
+    }
+    return out;
+  }
+
+  /* ---------------- 핵심 3줄 · 할 일 · 함정 ---------------- */
+  function analyzeText(raw) {
+    var full = String(raw == null ? '' : raw);
+    var truncated = full.length > 12000;
+    var text = truncated ? full.slice(0, 12000) : full;
+    var chars = full.length;
+    var sents = splitSentences(text);
+    var facts = extractFacts(text);
+    if (!sents.length) {
+      return { ok: false, chars: chars, truncated: truncated, sentences: 0, summary: [], actions: [], traps: [], facts: facts, pct: 0 };
+    }
+
+    var info = sents.map(function (s, idx) {
+      var types = [];
+      TRAP_DEFS.forEach(function (d) {
+        var re = new RegExp(d.re.source, d.re.flags);
+        var m = re.exec(s);
+        if (m && m[0].trim()) types.push({ id: d.id, risk: d.risk, kw: m[0].trim() });
+      });
+      if (types.some(function (t) { return t.id !== 'except'; })) {
+        types = types.filter(function (t) { return t.id !== 'except'; });
+      }
+      return { idx: idx, s: s, types: types };
+    });
+
+    /* 함정 카드 */
+    var trapCards = [];
+    info.forEach(function (si) {
+      si.types.forEach(function (t) {
+        trapCards.push({ type: t.id, risk: t.risk, kw: t.kw, sentence: si.s, idx: si.idx });
+      });
+    });
+    var riskRank = { high: 0, mid: 1 };
+    trapCards.sort(function (a, b) { return (riskRank[a.risk] - riskRank[b.risk]) || (a.idx - b.idx); });
+    var trapsTotal = trapCards.length;
+    trapCards = trapCards.slice(0, 12);
+
+    /* 할 일 후보 */
+    var cand = [];
+    info.forEach(function (si) {
+      var s = si.s;
+      if (si.types.some(function (t) { return HARD_NO_ACTION.indexOf(t.id) >= 0; })) return;
+      var hit = actionHit(s);
+      if (!hit) return;
+      var labelLine = LABEL_LINE_RE.test(s);
+      if (labelLine && !NECESSITY_RE.test(s) && !PROC_LABEL_RE.test(s.slice(0, 16))) return;
+      var hasDate = collectMatches(s, DATE_PATS, 1).length > 0;
+      var hasAmt = collectMatches(s, AMT_PATS, 1).length > 0;
+      var hasFact = hasDate || hasAmt;
+      /* 첫 줄이 제목·헤드라인(명령·기한·금액 없음)이면 할 일에서 제외 */
+      if (si.idx === 0 && !hasFact && !NECESSITY_RE.test(s) && s.length < 80) return;
+      var score = 2 + (hasFact ? 1 : 0) + (hasDate ? 0.5 : 0);
+      if (si.idx === 0) score -= 2;
+      if (s.length > 150) score -= 0.6;
+      cand.push({ idx: si.idx, score: score, text: s });
+    });
+    cand.sort(function (a, b) { return (b.score - a.score) || (a.idx - b.idx); });
+    var actions = cand.slice(0, 5).sort(function (a, b) { return a.idx - b.idx; }).map(function (c) {
+      return { text: c.text };
+    });
+
+    /* 핵심 3줄 */
+    var scored = info.map(function (si) {
+      var s = si.s, sc = 1;
+      if (si.idx === 0) sc += 1.0;
+      var hasD = collectMatches(s, DATE_PATS, 1).length > 0;
+      var hasA = collectMatches(s, AMT_PATS, 1).length > 0;
+      if (hasA) sc += 1.2;
+      if (hasD) sc += 1.2;
+      if (KEY_RE.test(s)) sc += 1.2;
+      if (si.types.length) {
+        var hard = si.types.some(function (t) { return t.id === 'except' ? false : HARD_NO_ACTION.indexOf(t.id) >= 0; });
+        if (si.types.every(function (t) { return t.id === 'except'; })) sc -= 1.2;
+        else if (hard) sc -= 1.5;
+      }
+      if (s.length < 12) sc -= 1.2;
+      if (s.length > 130) sc -= 0.5;
+      if (!/[.!?。！？]$/.test(s) && s.length < 90) sc += 0.4;
+      return { idx: si.idx, s: s, sc: sc };
+    });
+    scored.sort(function (a, b) { return (b.sc - a.sc) || (a.idx - b.idx); });
+
+    function bigrams(s) {
+      var t = s.replace(/\s+/g, '');
+      var set = {};
+      for (var i = 0; i < t.length - 1; i++) set[t.substr(i, 2)] = 1;
+      return set;
+    }
+    function sim(a, b) {
+      var A = bigrams(a), B = bigrams(b);
+      var ka = Object.keys(A), kb = Object.keys(B);
+      if (!ka.length || !kb.length) return 0;
+      var inter = 0;
+      for (var i = 0; i < ka.length; i++) if (B[ka[i]]) inter++;
+      return inter / (ka.length + kb.length - inter);
+    }
+    var chosen = [];
+    for (var i = 0; i < scored.length && chosen.length < 3; i++) {
+      var c = scored[i];
+      var dup = chosen.some(function (x) { return sim(x.s, c.s) > 0.55; });
+      if (dup) continue;
+      chosen.push(c);
+    }
+    chosen.sort(function (a, b) { return a.idx - b.idx; });
+    var summary = chosen.map(function (x) { return x.s; });
+
+    var summaryChars = summary.join('').length;
+    var pct = chars > 0 ? Math.max(0, Math.min(99, Math.round((1 - summaryChars / chars) * 100))) : 0;
+
+    return {
+      ok: true,
+      chars: chars,
+      truncated: truncated,
+      sentences: sents.length,
+      summary: summary,
+      actions: actions,
+      traps: trapCards,
+      trapsTotal: trapsTotal,
+      facts: facts,
+      pct: pct
+    };
+  }
+
+  /* ---------------- A vs B 비교 결정 보드 ---------------- */
+  function parseNum(v) {
+    if (v == null) return null;
+    var m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    if (!m) return null;
+    var n = parseFloat(m[0]);
+    return isFinite(n) ? n : null;
+  }
+  function splitList(s) {
+    return String(s == null ? '' : s).split(/[\n,，、;；·•]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+
+  function analyzeCompare(opts, weights) {
+    opts = opts || [];
+    var n = opts.length;
+    var wIn = (weights || [1, 1, 1, 1]).map(function (x) {
+      var v = Number(x);
+      return isFinite(v) ? Math.max(0, Math.min(5, Math.round(v))) : 0;
+    });
+    var allZero = wIn.every(function (x) { return x === 0; });
+    var eff = allZero ? [1, 1, 1, 1] : wIn.slice();
+    var W = eff.reduce(function (a, b) { return a + b; }, 0) || 1;
+
+    var price = opts.map(function (o) { return parseNum(o.price); });
+    var time = opts.map(function (o) { return parseNum(o.time); });
+    var pros = opts.map(function (o) { return splitList(o.pros).length; });
+    var cons = opts.map(function (o) { return splitList(o.cons).length; });
+
+    function lowerBetter(vals) {
+      var out = vals.map(function () { return 0; });
+      var valid = [];
+      vals.forEach(function (v, i) { if (v !== null && isFinite(v)) valid.push({ v: v, i: i }); });
+      if (!valid.length) return vals.map(function () { return 100; });
+      var mn = Infinity, mx = -Infinity;
+      valid.forEach(function (x) { if (x.v < mn) mn = x.v; if (x.v > mx) mx = x.v; });
+      valid.forEach(function (x) { out[x.i] = (mx === mn) ? 100 : 100 * (mx - x.v) / (mx - mn); });
+      return out;
+    }
+    function higherBetter(vals) {
+      var mx = 0;
+      vals.forEach(function (v) { if (v > mx) mx = v; });
+      if (mx <= 0) return vals.map(function () { return 0; });
+      return vals.map(function (v) { return 100 * v / mx; });
+    }
+    function fewerBetter(vals) {
+      var mx = 0;
+      vals.forEach(function (v) { if (v > mx) mx = v; });
+      if (mx <= 0) return vals.map(function () { return 100; });
+      return vals.map(function (v) { return 100 * (mx - v) / mx; });
+    }
+
+    var S = {
+      price: lowerBetter(price),
+      time: lowerBetter(time),
+      pros: higherBetter(pros),
+      cons: fewerBetter(cons)
+    };
+    var keys = ['price', 'time', 'pros', 'cons'];
+    var totals = [];
+    for (var i = 0; i < n; i++) {
+      var t = 0;
+      for (var k = 0; k < 4; k++) t += eff[k] * S[keys[k]][i];
+      totals[i] = t / W;
+    }
+    var order = [];
+    for (var q = 0; q < n; q++) order.push(q);
+    order.sort(function (a, b) { return (totals[b] - totals[a]) || (a - b); });
+
+    var filled = opts.filter(function (o) {
+      return ['name', 'price', 'time', 'pros', 'cons'].some(function (f) { return String(o[f] == null ? '' : o[f]).trim() !== ''; });
+    }).length;
+    var named = opts.filter(function (o) { return String(o.name == null ? '' : o.name).trim() !== ''; }).length;
+
+    var sens = {};
+    keys.forEach(function (c) {
+      var arr = S[c], mx = -Infinity, mn = Infinity;
+      arr.forEach(function (v) { if (v > mx) mx = v; if (v < mn) mn = v; });
+      if (n < 2 || mx - mn < 0.5) { sens[c] = null; return; }
+      sens[c] = arr.indexOf(mx);
+    });
+
+    return {
+      n: n,
+      filled: filled,
+      named: named,
+      ok: n >= 2 && filled >= 2,
+      allZero: allZero,
+      eff: eff,
+      W: W,
+      S: S,
+      totals: totals,
+      order: order,
+      winner: order[0],
+      runnerUp: order.length > 1 ? order[1] : null,
+      tie: n >= 2 && Math.abs(totals[order[0]] - totals[order[1]]) < 0.05,
+      gap: n >= 2 ? Math.abs(totals[order[0]] - totals[order[1]]) : 0,
+      sens: sens,
+      raw: { price: price, time: time, pros: pros, cons: cons }
+    };
+  }
+
+  /* ---------------- 메모 자동 분류 ---------------- */
+  var CAT_RULES = {
+    money: [
+      [/지원금|보조금|수당|환급|세금|월세|관리비|보증금|가격|할인|쿠폰|결제|소득|급여|월급|대출|적금|예금|카드|환율|요금|청구|납부|송금|송료|배송비|신청\s*서류|지원\s*신청|장학금|보험|연금/g, 2],
+      [/\b(?:grant|subsidy|stipend|benefit|refund|tax|rent|price|discount|coupon|payment|income|salary|wage|loan|savings|budget|fee|invoice|bill|cost|deposit|scholarship|pension|insurance|application|documents?|paperwork)\b/gi, 2],
+      [/(給付金|補助金|手当|還付|税金|家賃|管理費|保証金|価格|割引|クーポン|決済|支払|収入|給料|給与|ローン|貯金|料金|請求|送金|送料|奨学金|保険|年金|申請|書類)/g, 2],
+      [/(补贴|补助|津贴|退税|税|房租|租金|管理费|押金|价格|折扣|优惠券|支付|付款|收入|工资|贷款|存款|费率|费用|账单|汇款|运费|奖学金|保险|养老金|申请|材料)/g, 2]
+    ],
+    study: [
+      [/전기기능사|전기기사|필기|실기|기능사|기사|자격증|시험|공부|강의|문제|단원|암기|플래시|과제|요약|기출|모의고사|원서\s*접수|접수|챕터|교재|인강|학원|수업/g, 2],
+      [/\b(?:study|exam|test|quiz|lecture|course|class|chapter|homework|flashcard|notes?|review|syllabus|certificate|certification|practice|question|college|school|written|registration|engineer(?:ing)?|academy|lesson)\b/gi, 2],
+      [/(勉強|試験|受検|資格|講義|授業|問題|単元|暗記|課題|過去問|模試|テキスト|参考書|申込|要約|筆記|日程|塾|電気|講座)/g, 2],
+      [/(学习|考试|笔试|面试|资格|证书|课程|题目|章节|背诵|作业|真题|模拟|教材|笔记|报名|总结|电工|日程|培训|讲座)/g, 2]
+    ],
+    todo: [
+      [/해야\s*(?:할|해|합니다|돼|됨|함|지)|하기|할\s*일|내일|오늘|모레|이번\s*주|마감|기한|제출|예약|전화|연락|확인|준비|방문|수령|사야|가야|챙기|체크|신청하기|접수하기|바꾸기|물어보기/g, 2],
+      [/\b(?:todo|to-do|due|deadline|tomorrow|today|call|email|submit|book|reserve|prepare|check|confirm|buy|pick up|remember|remind(?:er)?|appointment|schedule)\b/gi, 2],
+      [/(やること|明日|今日|締切|期限|提出|予約|電話|連絡|確認|準備|訪問|受け取|買う|行く|必要|する|メモする)/g, 2],
+      [/(要做|待办|明天|今天|截止|期限|提交|预约|电话|联系|确认|准备|访问|领取|记得|提醒|必须|查看|需要)/g, 2]
+    ]
+  };
+  var CAT_ORDER = ['money', 'study', 'todo']; // 동점일 때 우선순위
+
+  function classifyNote(text) {
+    var t = String(text || '');
+    var scores = { todo: 0, money: 0, study: 0 };
+    ['money', 'study', 'todo'].forEach(function (cat) {
+      var sc = 0;
+      CAT_RULES[cat].forEach(function (rule) {
+        var re = new RegExp(rule[0].source, rule[0].flags.indexOf('g') >= 0 ? rule[0].flags : rule[0].flags + 'g');
+        var m = t.match(re);
+        if (m && m.length) sc += Math.min(m.length, 3) * rule[1];
+      });
+      scores[cat] = sc;
+    });
+    var best = 'etc', bestScore = 0;
+    CAT_ORDER.forEach(function (c) {
+      if (scores[c] > bestScore) { best = c; bestScore = scores[c]; }
+    });
+    if (bestScore <= 0) return { cat: 'etc', scores: scores };
+    return { cat: best, scores: scores };
+  }
+
+  var ENGINE = {
+    TRAP_DEFS: TRAP_DEFS,
+    analyzeText: analyzeText,
+    analyzeCompare: analyzeCompare,
+    classifyNote: classifyNote,
+    splitSentences: splitSentences,
+    extractFacts: extractFacts,
+    factSpans: factSpans,
+    parseNum: parseNum,
+    splitList: splitList
+  };
+  root.IOEngine = ENGINE;
+  if (typeof module !== 'undefined' && module.exports) module.exports = ENGINE;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* 정보 압축 클리퍼 — 화면 렌더링 · 저장 · 이벤트 (외부 요청 0) */
+(function () {
+  'use strict';
+  var I = window.IOI18N, E = window.IOEngine;
+  if (!I || !E) return;
+  var LANGS = I.LANGS;
+  var MINI = !!window.__IO_MINI;
+
+  /* ---------------- 작은 도우미 ---------------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '"' ? '&quot;' : '&#39;';
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function clip(s, n) { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  function fmtScore(x) { var r = Math.round(x * 10) / 10; return (Math.abs(r - Math.round(r)) < 0.05) ? String(Math.round(r)) : r.toFixed(1); }
+  function genId() { return 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function hashStr(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+
+  function lsGet(k, def) { try { var v = localStorage.getItem(k); return v === null ? def : v; } catch (e) { return def; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function ssGet(k, def) { try { var v = sessionStorage.getItem(k); return v === null ? def : v; } catch (e) { return def; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, String(v)); } catch (e) {} }
+
+  var state = { lang: 'ko', theme: 'dark', tab: 'comp' };
+
+  function T(key, vars) {
+    var d = (I.STR[state.lang] && I.STR[state.lang][key]);
+    if (d == null) d = I.STR.ko[key];
+    if (d == null) return key;
+    d = String(d);
+    if (vars) {
+      d = d.replace(/\{(\w+)\}/g, function (m, k) { return (vars[k] != null) ? String(vars[k]) : m; });
+    }
+    return d;
+  }
+
+  /* ---------------- 테마 · 언어 ---------------- */
+  function detectLang() {
+    var saved = lsGet('io.lang', '');
+    if (LANGS.indexOf(saved) >= 0) return saved;
+    var n = String((navigator && navigator.language) || 'ko').toLowerCase();
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n.indexOf('ja') === 0) return 'ja';
+    if (n.indexOf('zh') === 0) return 'zh';
+    if (n.indexOf('en') === 0) return 'en';
+    return 'ko';
+  }
+  function detectTheme() {
+    var s = lsGet('io.theme', '');
+    if (s === 'light' || s === 'dark') return s;
+    try { if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) return 'light'; } catch (e) {}
+    return 'dark';
+  }
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#0F131D' : '#F3EEE3');
+    var b = $('#themeBtn');
+    if (b) {
+      b.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      b.setAttribute('aria-label', T(state.theme === 'dark' ? 'themeToLight' : 'themeToDark'));
+    }
+  }
+  function toggleTheme() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    lsSet('io.theme', state.theme);
+    applyTheme();
+  }
+  function applyStatic() {
+    document.documentElement.lang = state.lang;
+    document.title = T('appName');
+    $$('[data-i18n]').forEach(function (el) { el.textContent = T(el.getAttribute('data-i18n')); });
+    $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', T(el.getAttribute('data-i18n-aria'))); });
+    $$('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', T(el.getAttribute('data-i18n-ph'))); });
+    var lc = $('#langCur'); if (lc) lc.textContent = I.LANG_SHORT[state.lang];
+    $$('.promptlink').forEach(function (a) { a.hidden = (a.getAttribute('data-lang') !== state.lang); });
+    applyTheme();
+  }
+
+  /* ---------------- 토스트 · 모달 ---------------- */
+  var toastTimer = null;
+  function toast(msg, ms) {
+    var t = $('#toast'); if (!t) return;
+    t.textContent = msg; t.hidden = false;
+    t.classList.toggle('raise', !$('#undoBar').hidden);
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, ms || 2600);
+  }
+  function openModal(titleText, bodyHTML) {
+    $('#modalTitle').textContent = titleText;
+    $('#modalBody').innerHTML = bodyHTML;
+    $('#modal').hidden = false;
+  }
+  function closeModal() {
+    $('#modal').hidden = true;
+    $('#modalBody').innerHTML = '';
+  }
+  function openSelectable(title, text) {
+    openModal(title, '<p class="note">' + esc(T('clipLongPressHint')) + '</p>' +
+      '<textarea id="selTa" class="ta bkta" rows="8" readonly>' + esc(text) + '</textarea>');
+  }
+  function copyText(text, cb) {
+    /* 공개 웹에는 클립보드 도우미(window.__IOCopy)가 들어 있고,
+       미니앱(아이폰·안드로이드 화면)은 클립보드가 막혀 있어 선택 가능한 텍스트 창으로 안내한다. */
+    if (!MINI && typeof window.__IOCopy === 'function') {
+      try { window.__IOCopy(text, cb); return; } catch (e) {}
+    }
+    cb(false);
+  }
+
+  /* ---------------- 텍스트 강조(날짜·금액·함정어) ---------------- */
+  function richText(raw, opts) {
+    opts = opts || {};
+    raw = String(raw == null ? '' : raw);
+    var spans = [];
+    if (opts.facts !== false && E.factSpans) spans = spans.concat(E.factSpans(raw));
+    if (opts.kw) {
+      var kw = String(opts.kw); var from = 0, at;
+      while (kw && (at = raw.indexOf(kw, from)) >= 0) { spans.push({ s: at, e: at + kw.length, c: 't' }); from = at + kw.length; }
+    }
+    spans.sort(function (a, b) { return a.s - b.s || b.e - a.e; });
+    var out = '', pos = 0;
+    for (var i = 0; i < spans.length; i++) {
+      var sp = spans[i];
+      if (sp.s < pos) continue;
+      out += esc(raw.slice(pos, sp.s));
+      out += '<mark class="mk-' + sp.c + '">' + esc(raw.slice(sp.s, sp.e)) + '</mark>';
+      pos = sp.e;
+    }
+    out += esc(raw.slice(pos));
+    return out;
+  }
+
+  /* ================================================================
+     1) 3줄 압축 · 함정 감별기
+     ================================================================ */
+  var compTimer = null, compRes = null, compCheckKey = 'io.act.x';
+
+  function vizCompress(res) {
+    var parts = [];
+    parts.push('<svg viewBox="0 0 344 118" role="img" aria-label="' + esc(T('resSummary')) + '">');
+    parts.push('<rect x="4" y="8" width="104" height="102" rx="14" fill="var(--viz-card)" stroke="var(--line)" stroke-width="1.5"/>');
+    parts.push('<text x="56" y="21" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink2)">' + esc(T('vizSrc')) + '</text>');
+    for (var i = 0; i < 6; i++) {
+      var w = (i % 3 === 0) ? 58 : 76;
+      parts.push('<rect x="18" y="' + (29 + i * 10) + '" width="' + w + '" height="4.5" rx="2.2" fill="' + (i === 2 ? 'var(--hl)' : 'var(--viz-line)') + '"/>');
+    }
+    parts.push('<text x="56" y="104" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink2)">' + esc(T('compChars', { n: res.chars })) + '</text>');
+    parts.push('<circle cx="128" cy="59" r="17" fill="var(--hl)"/>');
+    parts.push('<text x="128" y="66" text-anchor="middle" font-size="19">✂️</text>');
+    parts.push('<path d="M148 59 H160" stroke="var(--ink2)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 5"/>');
+    parts.push('<path d="M156 53 L163 59 L156 65" fill="none" stroke="var(--ink2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>');
+    var rows = [
+      { c: 'var(--blue)', bg: 'var(--blue-soft)', lab: T('vizKey'), n: res.summary.length },
+      { c: 'var(--green)', bg: 'var(--green-soft)', lab: T('vizAct'), n: res.actions.length },
+      { c: 'var(--red)', bg: 'var(--red-soft)', lab: T('vizTrap'), n: res.trapsTotal }
+    ];
+    rows.forEach(function (r, i) {
+      var y = 8 + i * 36;
+      parts.push('<rect x="172" y="' + y + '" width="168" height="30" rx="10" fill="' + r.bg + '"/>');
+      parts.push('<rect x="172" y="' + y + '" width="5" height="30" rx="2.5" fill="' + r.c + '"/>');
+      parts.push('<text x="186" y="' + (y + 20) + '" font-size="12" font-weight="800" fill="var(--ink)">' + esc(r.lab) + '</text>');
+      parts.push('<text x="330" y="' + (y + 21) + '" text-anchor="end" font-size="17" font-weight="800" fill="' + r.c + '">' + r.n + '</text>');
+    });
+    parts.push('</svg>');
+    return parts.join('');
+  }
+
+  function readChecks(key) {
+    try { var a = JSON.parse(lsGet(key, '[]')); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+
+  function runCompress() {
+    var ta = $('#compText'); if (!ta) return;
+    var raw = ta.value;
+    var res = E.analyzeText(raw);
+    $('#compMeta').textContent = T('compChars', { n: raw.length }) + (res.truncated ? ' · ' + T('compTruncated') : '');
+    compRes = res;
+    compCheckKey = 'io.act.' + hashStr(raw);
+    if (!res.ok) {
+      $('#compResult').hidden = true;
+      $('#compEmpty').hidden = false;
+      return;
+    }
+    $('#compEmpty').hidden = true;
+    $('#compResult').hidden = false;
+    $('#compPct').textContent = T('compPct', { p: res.pct });
+    $('#compViz').innerHTML = vizCompress(res);
+
+    var fh = '';
+    res.facts.dates.forEach(function (d) { fh += '<span class="fchip" aria-label="' + esc(T('factDate') + ': ' + d) + '"><span aria-hidden="true">📅</span><span>' + esc(d) + '</span></span>'; });
+    res.facts.amounts.forEach(function (a) { fh += '<span class="fchip amt" aria-label="' + esc(T('factAmount') + ': ' + a) + '"><span aria-hidden="true">💰</span><span>' + esc(a) + '</span></span>'; });
+    var fbox = $('#compFacts'); fbox.innerHTML = fh; fbox.hidden = !fh;
+
+    $('#compSummary').innerHTML = res.summary.map(function (s, i) {
+      return '<li><span class="num">' + pad2(i + 1) + '</span><span class="txt">' + richText(s, {}) + '</span></li>';
+    }).join('');
+
+    var checked = readChecks(compCheckKey);
+    $('#compActN').textContent = String(res.actions.length);
+    if (res.actions.length) {
+      $('#compActions').innerHTML = res.actions.map(function (a, i) {
+        var on = checked.indexOf(i) >= 0;
+        return '<li class="act' + (on ? ' done' : '') + '" data-i="' + i + '">' +
+          '<button type="button" class="chk" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + esc(T('clipCheckAria', { text: clip(a.text, 28) })) + '">✓</button>' +
+          '<span class="atxt">' + richText(a.text, {}) + '</span></li>';
+      }).join('');
+    } else {
+      $('#compActions').innerHTML = '<li><p class="mutedbox">' + esc(T('noActions')) + '</p></li>';
+    }
+
+    $('#compTrapN').textContent = String(res.trapsTotal);
+    if (res.traps.length) {
+      $('#compTraps').innerHTML = res.traps.map(function (t) {
+        var high = t.risk === 'high';
+        return '<div class="trap ' + (high ? 'high' : 'mid') + '">' +
+          '<div class="traphead"><span class="traplevel">' + esc(T(high ? 'trapHigh' : 'trapMid')) + '</span><span class="trapname">' + esc(T('trap_' + t.type)) + '</span></div>' +
+          '<p class="trapquote">' + richText(t.sentence, { kw: t.kw }) + '</p>' +
+          '<p class="traptip"><span aria-hidden="true">💡</span> ' + esc(T('tip_' + t.type)) + '</p></div>';
+      }).join('');
+    } else {
+      $('#compTraps').innerHTML = '<p class="mutedbox">' + esc(T('noTraps')) + '</p>';
+    }
+  }
+
+  function loadCompExample(kind) {
+    var ex = (I.EXAMPLES[state.lang] || I.EXAMPLES.ko)[kind] || I.EXAMPLES.ko[kind];
+    var ta = $('#compText');
+    ta.value = ex;
+    lsSet('io.comp.text', ex);
+    runCompress();
+    try { ta.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  }
+
+  function initComp() {
+    var saved = lsGet('io.comp.text', null);
+    var wall = $('#compText');
+    if (saved === null) {
+      if (!lsGet('io.comp.init', '')) {
+        saved = (I.EXAMPLES[state.lang] || I.EXAMPLES.ko).grant;
+        lsSet('io.comp.init', '1');
+        lsSet('io.comp.text', saved);
+      } else saved = '';
+    }
+    wall.value = saved;
+    runCompress();
+  }
+
+  function buildPrompt() {
+    var raw = $('#compText').value.trim();
+    var res = E.analyzeText(raw);
+    var L = [];
+    L.push(T('aiPromptIntro'));
+    L.push('');
+    L.push('[' + T('aiPromptSrc') + ']');
+    L.push(raw.slice(0, 4000));
+    if (res.ok) {
+      L.push('');
+      L.push('[' + T('aiPromptSum') + ']');
+      res.summary.forEach(function (s, i) { L.push((i + 1) + '. ' + s); });
+      if (res.actions.length) {
+        L.push('[' + T('aiPromptAct') + ']');
+        res.actions.forEach(function (a) { L.push('- ' + a.text); });
+      }
+      if (res.traps.length) {
+        L.push('[' + T('aiPromptTrap') + ']');
+        res.traps.forEach(function (t) { L.push('- ' + T('trap_' + t.type) + ': ' + t.sentence); });
+      }
+    }
+    return L.join('\n');
+  }
+
+  /* ================================================================
+     2) A vs B 비교 결정 보드
+     ================================================================ */
+  var CMP_FIELDS = ['name', 'price', 'time', 'pros', 'cons'];
+  var CMP_WROWS = [['price', 'cmpWPrice'], ['time', 'cmpWTime'], ['pros', 'cmpWPros'], ['cons', 'cmpWCons']];
+  var CMP_CRIT_KEY = { price: 'critPrice', time: 'critTime', pros: 'critPros', cons: 'critCons' };
+  var cmp = { opts: [], weights: [4, 3, 3, 4], preset: '' };
+
+  function blankOpt() { return { name: '', price: '', time: '', pros: '', cons: '' }; }
+
+  function saveCmpOpts() {
+    lsSet('io.cmp.n', String(cmp.opts.length));
+    for (var i = 0; i < 4; i++) {
+      if (i < cmp.opts.length) lsSet('io.cmp.opt.' + i, JSON.stringify(cmp.opts[i]));
+      else lsDel('io.cmp.opt.' + i);
+    }
+    lsSet('io.cmp.w', JSON.stringify(cmp.weights));
+    lsSet('io.cmp.preset', cmp.preset || '');
+  }
+  function loadCmpFromStorage() {
+    var n = parseInt(lsGet('io.cmp.n', '2'), 10);
+    if (!(n >= 2 && n <= 4)) n = 2;
+    cmp.opts = [];
+    for (var i = 0; i < n; i++) {
+      var o = blankOpt();
+      try {
+        var p = JSON.parse(lsGet('io.cmp.opt.' + i, '{}'));
+        if (p && typeof p === 'object') CMP_FIELDS.forEach(function (k) { if (typeof p[k] === 'string') o[k] = p[k].slice(0, 180); });
+      } catch (e) {}
+      cmp.opts.push(o);
+    }
+    try {
+      var w = JSON.parse(lsGet('io.cmp.w', '[4,3,3,4]'));
+      if (Array.isArray(w) && w.length === 4) {
+        cmp.weights = w.map(function (x) { var v = Number(x); return isFinite(v) ? Math.max(0, Math.min(5, Math.round(v))) : 0; });
+      }
+    } catch (e) {}
+    var pre = lsGet('io.cmp.preset', '');
+    cmp.preset = (pre === 'stay' || pre === 'academy') ? pre : '';
+  }
+  function presetData(key) {
+    var bank = I.CMP_PRESETS[state.lang] || I.CMP_PRESETS.ko;
+    var P = bank[key] || I.CMP_PRESETS.ko[key] || I.CMP_PRESETS.ko.stay;
+    return {
+      opts: P.opts.map(function (o) { return { name: o.name, price: o.price, time: o.time, pros: o.pros, cons: o.cons }; }),
+      weights: P.weights.slice()
+    };
+  }
+  function loadPreset(key) {
+    var pd = presetData(key);
+    cmp.opts = pd.opts; cmp.weights = pd.weights; cmp.preset = key;
+    saveCmpOpts(); renderCmpCards(); renderWeights(); computeCmp();
+  }
+  function newCompare() {
+    cmp.opts = [blankOpt(), blankOpt()];
+    cmp.weights = [4, 3, 3, 4];
+    cmp.preset = '';
+    saveCmpOpts(); renderCmpCards(); renderWeights(); computeCmp();
+  }
+
+  function fldHtml(field, label, ph, val, L, numeric) {
+    var extra = numeric ? ' inputmode="decimal"' : '';
+    var ml = numeric ? 18 : 160;
+    return '<label class="fld"><span class="flab">' + esc(label) + '</span>' +
+      '<input class="in" data-f="' + field + '" type="text"' + extra + ' maxlength="' + ml + '" autocomplete="off" placeholder="' + esc(ph) + '" aria-label="' + esc(T('cmpOptName', { L: L }) + ' · ' + label) + '" value="' + esc(val || '') + '"></label>';
+  }
+
+  function renderCmpCards() {
+    var host = $('#cmpOpts'); if (!host) return;
+    host.innerHTML = cmp.opts.map(function (o, i) {
+      var L = 'ABCD'[i];
+      var del = cmp.opts.length > 2
+        ? '<button type="button" class="iconbtn delopt" data-del="' + i + '" aria-label="' + esc(T('cmpRemove', { L: L })) + '">✕</button>' : '';
+      return '<div class="optcard l' + i + '" data-i="' + i + '">' +
+        '<div class="opthead"><span class="letter l' + i + '" aria-hidden="true">' + L + '</span>' +
+        '<input class="in namein" data-f="name" type="text" maxlength="40" autocomplete="off" placeholder="' + esc(T('cmpNamePh')) + '" aria-label="' + esc(T('cmpOptName', { L: L })) + '" value="' + esc(o.name) + '">' + del + '</div>' +
+        '<div class="optrow">' + fldHtml('price', T('cmpPrice'), T('cmpPricePh'), o.price, L, true) + fldHtml('time', T('cmpTime'), T('cmpTimePh'), o.time, L, true) + '</div>' +
+        fldHtml('pros', T('cmpPros'), T('cmpProsPh'), o.pros, L, false) +
+        fldHtml('cons', T('cmpCons'), T('cmpConsPh'), o.cons, L, false) +
+        '</div>';
+    }).join('');
+    var add = $('#cmpAdd');
+    if (add) add.disabled = cmp.opts.length >= 4;
+  }
+
+  function renderWeights() {
+    var host = $('#cmpWeights'); if (!host) return;
+    host.innerHTML = CMP_WROWS.map(function (w, i) {
+      return '<div class="wrow" data-w="' + i + '"><span class="wlab">' + esc(T(w[1])) + '</span>' +
+        '<input type="range" min="0" max="5" step="1" value="' + cmp.weights[i] + '" aria-label="' + esc(T(w[1]) + ' · ' + T('cmpWeights')) + '">' +
+        '<output class="wval">' + cmp.weights[i] + '</output></div>';
+    }).join('');
+  }
+
+  function cmpNames() {
+    return cmp.opts.map(function (o, i) {
+      var s = String(o.name == null ? '' : o.name).trim();
+      return s || T('cmpOptLabel', { L: 'ABCD'[i] });
+    });
+  }
+  function topWeightIdx(w) {
+    var best = 0;
+    for (var i = 1; i < 4; i++) if (w[i] > w[best]) best = i;
+    return best;
+  }
+  function recLines(a, names) {
+    var keys = ['price', 'time', 'pros', 'cons'];
+    var W = a.winner, R = a.runnerUp, w = a.eff;
+    if (a.tie) {
+      var tk = topWeightIdx(w);
+      if (w[tk] > 0 && Math.abs(a.S[keys[tk]][W] - a.S[keys[tk]][R]) >= 0.5) {
+        var lead = a.S[keys[tk]][W] > a.S[keys[tk]][R] ? names[W] : names[R];
+        return [T('reasonTie', { total: fmtScore(a.totals[W]), wcrit: T(CMP_CRIT_KEY[keys[tk]]), who: lead }), ''];
+      }
+      return [T('reasonTieEven'), ''];
+    }
+    var wLead = [], rLead = [];
+    keys.forEach(function (k, idx) {
+      var diff = a.S[k][W] - a.S[k][R];
+      if (w[idx] > 0 && diff > 0.5) wLead.push({ k: k, m: w[idx] * diff });
+      if (w[idx] > 0 && diff < -0.5) rLead.push({ k: k, m: w[idx] * (-diff) });
+    });
+    wLead.sort(function (x, y) { return y.m - x.m; });
+    rLead.sort(function (x, y) { return y.m - x.m; });
+    var total = fmtScore(a.totals[W]);
+    var line1;
+    if (wLead.length >= 2) line1 = T('reasonLead', { name: names[W], c1: T(CMP_CRIT_KEY[wLead[0].k]), c2: T(CMP_CRIT_KEY[wLead[1].k]), total: total });
+    else if (wLead.length === 1) line1 = T('reasonLeadOne', { name: names[W], c1: T(CMP_CRIT_KEY[wLead[0].k]), total: total });
+    else line1 = T('reasonLeadZero', { name: names[W], total: total });
+    var line2 = '';
+    var tk = topWeightIdx(w);
+    if (rLead.length) {
+      if (wLead.length && w[tk] > 0 && a.S[keys[tk]][W] >= a.S[keys[tk]][R]) {
+        line2 = T('reasonTradeoff', { rcrit: T(CMP_CRIT_KEY[rLead[0].k]), rname: names[R], wcrit: T(CMP_CRIT_KEY[keys[tk]]) });
+      } else {
+        line2 = T('reasonTradeoff2', { rname: names[R], rcrit: T(CMP_CRIT_KEY[rLead[0].k]), name: names[W] });
+      }
+    } else if (a.gap <= 12 && wLead.length) {
+      line2 = T('reasonClose', { gap: fmtScore(a.gap), wcrit: T(CMP_CRIT_KEY[keys[tk]]) });
+    } else if (a.gap > 12) {
+      line2 = T('reasonSolid', { gap: fmtScore(a.gap) });
+    }
+    return [line1, line2];
+  }
+
+  function vizCompare(a, names) {
+    var n = a.n, keys = ['price', 'time', 'pros', 'cons'];
+    var colors = { price: '#F59E0B', time: '#3B82F6', pros: '#10B981', cons: '#A78BFA' };
+    var H = 6 + n * 54 + 34;
+    var p = [];
+    p.push('<svg viewBox="0 0 360 ' + H + '" role="img" aria-label="' + esc(T('cmpScore')) + '">');
+    for (var i = 0; i < n; i++) {
+      var y0 = 6 + i * 54;
+      var isWin = (!a.tie && a.order[0] === i);
+      if (isWin) p.push('<rect x="1" y="' + y0 + '" width="358" height="47" rx="12" fill="var(--viz-win)"/>');
+      p.push('<circle cx="18" cy="' + (y0 + 12) + '" r="10" fill="var(--opt' + i + ')"/>');
+      p.push('<text x="18" y="' + (y0 + 16) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">' + 'ABCD'[i] + '</text>');
+      p.push('<text x="34" y="' + (y0 + 16) + '" font-size="12.5" font-weight="700" fill="var(--ink)">' + esc(clip(names[i], 20)) + '</text>');
+      p.push('<text x="354" y="' + (y0 + 16) + '" text-anchor="end" font-size="13" font-weight="800" fill="var(--ink)">' + (isWin ? '👑 ' : '') + fmtScore(a.totals[i]) + '</text>');
+      p.push('<rect x="8" y="' + (y0 + 25) + '" width="344" height="13" rx="6.5" fill="var(--viz-track)"/>');
+      var cid = 'cmpclip' + i;
+      p.push('<clipPath id="' + cid + '"><rect x="8" y="' + (y0 + 25) + '" width="344" height="13" rx="6.5"/></clipPath>');
+      var x = 8, segs = '';
+      for (var k = 0; k < 4; k++) {
+        var contrib = a.eff[k] * a.S[keys[k]][i] / a.W;
+        var wpx = 344 * Math.max(0, Math.min(1, contrib / 100));
+        if (wpx > 0.25) segs += '<rect x="' + x.toFixed(1) + '" y="' + (y0 + 25) + '" width="' + wpx.toFixed(1) + '" height="13" fill="' + colors[keys[k]] + '"/>';
+        x += wpx;
+      }
+      p.push('<g clip-path="url(#' + cid + ')">' + segs + '</g>');
+    }
+    var ly = 6 + n * 54 + 17;
+    for (var q = 0; q < 4; q++) {
+      var lx = 8 + q * 88;
+      p.push('<circle cx="' + (lx + 4) + '" cy="' + (ly - 4) + '" r="4" fill="' + colors[keys[q]] + '"/>');
+      p.push('<text x="' + (lx + 12) + '" y="' + ly + '" font-size="10.5" fill="var(--ink2)">' + esc(T(CMP_CRIT_KEY[keys[q]])) + '</text>');
+    }
+    p.push('</svg>');
+    return p.join('');
+  }
+
+  function bestIdx(scores) {
+    var mx = -Infinity, mn = Infinity, bi = -1;
+    for (var i = 0; i < scores.length; i++) { if (scores[i] > mx) { mx = scores[i]; bi = i; } if (scores[i] < mn) mn = scores[i]; }
+    return (mx - mn >= 0.5) ? bi : -1;
+  }
+
+  function renderCmpTable(a, names) {
+    var n = a.n, keys = ['price', 'time', 'pros', 'cons'];
+    var bests = {};
+    keys.forEach(function (k) { bests[k] = bestIdx(a.S[k]); });
+    var winCls = function (i) { return (!a.tie && i === a.winner) ? ' win' : ''; };
+    var h = '<thead><tr><th class="rowh" scope="col"></th>';
+    for (var i = 0; i < n; i++) {
+      h += '<th scope="col" class="' + winCls(i).trim() + '"><span class="dot" style="background:var(--opt' + i + ')"></span>' + esc(names[i]) + '</th>';
+    }
+    h += '</tr></thead><tbody>';
+    [['price', 'rowPrice'], ['time', 'rowTime']].forEach(function (r) {
+      var k = r[0];
+      h += '<tr><th class="rowh" scope="row">' + esc(T(r[1])) + '</th>';
+      for (var j = 0; j < n; j++) {
+        var s = String(cmp.opts[j][k] == null ? '' : cmp.opts[j][k]).trim();
+        h += '<td class="' + winCls(j).trim() + '">' + (s ? esc(s) : '—') + (bests[k] === j ? '<span class="best">✓</span>' : '') + '</td>';
+      }
+      h += '</tr>';
+    });
+    [['pros', 'rowPros'], ['cons', 'rowCons']].forEach(function (r) {
+      var k = r[0];
+      h += '<tr><th class="rowh" scope="row">' + esc(T(r[1])) + '</th>';
+      for (var j = 0; j < n; j++) {
+        var s = String(cmp.opts[j][k] == null ? '' : cmp.opts[j][k]).trim();
+        h += '<td class="' + winCls(j).trim() + '">' + (s ? esc(s) + (bests[k] === j ? '<span class="best">✓</span>' : '') : '—') + '</td>';
+      }
+      h += '</tr>';
+    });
+    h += '<tr><th class="rowh" scope="row">' + esc(T('rowTotal')) + '</th>';
+    for (var j = 0; j < n; j++) {
+      h += '<td class="total' + winCls(j) + '">' + ((!a.tie && j === a.winner) ? '👑 ' : '') + fmtScore(a.totals[j]) + '</td>';
+    }
+    h += '</tr></tbody>';
+    $('#cmpTable').innerHTML = h;
+  }
+
+  function computeCmp() {
+    var verdict = $('#cmpVerdict'), empty = $('#cmpEmpty'), wn = $('#cmpWNote');
+    if (!verdict || !empty) return;
+    var a = E.analyzeCompare(cmp.opts, cmp.weights);
+    if (wn) wn.hidden = !a.allZero;
+    if (wn) wn.textContent = a.allZero ? T('cmpWeightsZero') : '';
+    if (!a.ok || a.n < 2) { verdict.hidden = true; empty.hidden = false; return; }
+    verdict.hidden = false; empty.hidden = true;
+    var names = cmpNames();
+
+    /* 추천 카드 */
+    var W = a.winner, R = a.runnerUp;
+    var lines = recLines(a, names);
+    var html;
+    if (a.tie) {
+      html = '<div class="recwin"><span class="crown" aria-hidden="true">🤝</span><div class="recname">' +
+        '<span class="rectitle">' + esc(T('cmpTieGap', { a: names[a.order[0]], b: names[a.order[1]] })) + '</span>' +
+        '<span class="recscore">' + fmtScore(a.totals[a.order[0]]) + '<small>' + esc(T('cmpScore')) + '</small></span></div></div>';
+    } else {
+      html = '<div class="recwin"><span class="crown" aria-hidden="true">🏆</span><div class="recname">' +
+        '<span class="rectitle">' + esc(T('cmpWinnerName', { name: names[W] })) + '</span>' +
+        '<span class="recscore">' + fmtScore(a.totals[W]) + '<small>' + esc(T('cmpScore')) + '</small>' +
+        '<span class="gap">' + esc(T('cmpGap', { name: names[R], gap: fmtScore(a.gap) })) + '</span></span></div></div>';
+    }
+    html += '<p class="reason">' + esc(lines[0] || '') + '</p>';
+    if (lines[1]) html += '<p class="reason sub">' + esc(lines[1]) + '</p>';
+    $('#cmpRecBody').innerHTML = html;
+
+    /* 도식 + 민감도 */
+    $('#cmpViz').innerHTML = vizCompare(a, names);
+    var colors = { price: '#F59E0B', time: '#3B82F6', pros: '#10B981', cons: '#A78BFA' };
+    var sh = '', any = false;
+    ['price', 'time', 'pros', 'cons'].forEach(function (k) {
+      var w = a.sens[k];
+      if (w === null || w === undefined) return;
+      any = true;
+      sh += '<span class="schip"><i style="background:' + colors[k] + '"></i>' + esc(T('cmpSens', { crit: T(CMP_CRIT_KEY[k]), name: clip(names[w], 18) })) + '</span>';
+    });
+    var sb = $('#cmpSens');
+    sb.innerHTML = any ? '<span class="stitle">' + esc(T('cmpSensTitle')) + '</span>' + sh : '';
+    sb.hidden = !any;
+
+    renderCmpTable(a, names);
+  }
+
+  /* ================================================================
+     3) 3초 링크·메모 클리퍼
+     ================================================================ */
+  var CATS = [
+    { k: 'todo', emoji: '📌', lab: 'clipCatTodo', color: 'var(--cat-todo)' },
+    { k: 'money', emoji: '💰', lab: 'clipCatMoney', color: 'var(--cat-money)' },
+    { k: 'study', emoji: '📚', lab: 'clipCatStudy', color: 'var(--cat-study)' },
+    { k: 'etc', emoji: '📎', lab: 'clipCatEtc', color: 'var(--cat-etc)' }
+  ];
+  var notes = [];
+  var clipFilter = 'all';
+  var pendingUndo = null, undoTimer = null, undoEnd = 0;
+  var URL_RE = /https?:\/\/[^\s<>"'`]+/gi;
+
+  function catOf(k) { for (var i = 0; i < CATS.length; i++) if (CATS[i].k === k) return CATS[i]; return CATS[3]; }
+  function findNote(id) { for (var i = 0; i < notes.length; i++) if (notes[i].id === id) return notes[i]; return null; }
+
+  function makeNote(text, createdAt, extra) {
+    var t = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 500);
+    var n = { id: genId(), text: t, cat: E.classifyNote(t).cat, fav: false, done: false, createdAt: createdAt || Date.now() };
+    if (extra && extra.sample) { n.sample = 1; n.seedIdx = extra.seedIdx; }
+    return n;
+  }
+  function saveNote(n) { lsSet('io.note.' + n.id, JSON.stringify(n)); }
+  function loadNotes() {
+    var arr = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf('io.note.') !== 0) continue;
+        try {
+          var o = JSON.parse(localStorage.getItem(k));
+          if (!o || typeof o !== 'object' || typeof o.text !== 'string') continue;
+          var id = (typeof o.id === 'string' && o.id) ? o.id : k.slice(8);
+          arr.push({
+            id: id,
+            text: o.text.slice(0, 500),
+            cat: ['todo', 'money', 'study', 'etc'].indexOf(o.cat) >= 0 ? o.cat : 'etc',
+            fav: !!o.fav, done: !!o.done,
+            createdAt: (typeof o.createdAt === 'number' && isFinite(o.createdAt)) ? o.createdAt : 0,
+            sample: o.sample ? 1 : 0,
+            seedIdx: (typeof o.seedIdx === 'number') ? o.seedIdx : null
+          });
+        } catch (e) {}
+      }
+    } catch (e) {}
+    arr.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+    return arr;
+  }
+
+  function initClip() {
+    notes = loadNotes();
+    if (!lsGet('io.seeded', '')) {
+      if (!notes.length) {
+        var seeds = I.SEED_NOTES[state.lang] || I.SEED_NOTES.ko;
+        var now = Date.now();
+        seeds.forEach(function (t, i) {
+          var n = makeNote(t, now - i, { sample: 1, seedIdx: i });
+          notes.push(n); saveNote(n);
+        });
+        notes = loadNotes();
+      }
+      lsSet('io.seeded', '1');
+    }
+    var f = ssGet('io.clip.filter', 'all');
+    clipFilter = ['all', 'fav', 'todo', 'money', 'study', 'etc'].indexOf(f) >= 0 ? f : 'all';
+    renderClip();
+  }
+
+  function vizClip(counts, total) {
+    var p = ['<svg viewBox="0 0 344 18" role="img" aria-label="' + esc(T('clipStatsTotal')) + '">'];
+    p.push('<defs><clipPath id="clipvizbar"><rect x="0" y="2" width="344" height="14" rx="7"/></clipPath></defs>');
+    p.push('<rect x="0" y="2" width="344" height="14" rx="7" fill="var(--viz-track)"/>');
+    if (total > 0) {
+      var x = 0, segs = '';
+      CATS.forEach(function (c) {
+        var n = counts[c.k] || 0; if (!n) return;
+        var w = 344 * n / total;
+        segs += '<rect x="' + x.toFixed(1) + '" y="2" width="' + Math.max(w, 3).toFixed(1) + '" height="14" fill="' + c.color + '"/>';
+        x += w;
+      });
+      p.push('<g clip-path="url(#clipvizbar)">' + segs + '</g>');
+    }
+    p.push('</svg>');
+    return p.join('');
+  }
+
+  function fmtDate(ts) {
+    var d = new Date(ts || Date.now());
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function splitLinks(text) {
+    var links = [];
+    var rest = String(text || '').replace(URL_RE, function (m) {
+      var clean = m.replace(/[)\],.;:!?\]}）】」』。、，]+$/g, '');
+      if (clean) links.push(clean);
+      return ' ';
+    });
+    return { text: rest.replace(/\s+/g, ' ').trim(), links: links };
+  }
+
+  function noteHtml(n) {
+    var parts = splitLinks(n.text);
+    var short = clip(n.text, 26);
+    var h = '<li class="note-item' + (n.fav ? ' fav' : '') + (n.done ? ' done' : '') + '" data-id="' + esc(n.id) + '">';
+    h += '<button type="button" class="nchk" role="checkbox" aria-checked="' + (n.done ? 'true' : 'false') + '" aria-label="' + esc(T(n.done ? 'clipUncheckAria' : 'clipCheckAria', { text: short })) + '">✓</button>';
+    h += '<div class="nbody">';
+    h += '<div class="ntop">' + (parts.text ? '<p class="ntext">' + esc(parts.text) + '</p>' : '<span class="ntext"></span>') +
+      '<button type="button" class="iconbtn star' + (n.fav ? ' on' : '') + '" aria-pressed="' + (n.fav ? 'true' : 'false') + '" aria-label="' + esc(T(n.fav ? 'clipUnpinAria' : 'clipPinAria', { text: short })) + '">' + (n.fav ? '⭐' : '☆') + '</button></div>';
+    parts.links.forEach(function (u) {
+      h += '<a class="nlink" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(T('clipLinkAria', { url: u })) + '"><span aria-hidden="true">🔗</span><span>' + esc(clip(u, 140)) + '</span></a>';
+    });
+    h += '<div class="nmeta"><select class="catsel" aria-label="' + esc(T('clipCatAria', { text: short })) + '">';
+    CATS.forEach(function (c) {
+      h += '<option value="' + c.k + '"' + (c.k === n.cat ? ' selected' : '') + '>' + c.emoji + ' ' + esc(T(c.lab)) + '</option>';
+    });
+    h += '</select>';
+    if (n.sample) h += '<span class="ntag">' + esc(T('clipSampleTag')) + '</span>';
+    h += '<span class="ndate">' + esc(fmtDate(n.createdAt)) + '</span>';
+    h += '<button type="button" class="iconbtn del" aria-label="' + esc(T('clipDelAria', { text: short })) + '">🗑</button>';
+    h += '</div></div></li>';
+    return h;
+  }
+
+  function renderClip() {
+    if (!$('#clipList')) return;
+    var counts = { todo: 0, money: 0, study: 0, etc: 0 }, favCount = 0, doneCount = 0;
+    notes.forEach(function (n) {
+      if (counts[n.cat] == null) n.cat = 'etc';
+      counts[n.cat]++;
+      if (n.fav) favCount++;
+      if (n.done) doneCount++;
+    });
+    $('#clipTotal').textContent = String(notes.length);
+    $('#clipDoneMeta').textContent = T('clipStatsDone', { d: doneCount, t: notes.length });
+    $('#clipFavMeta').textContent = T('clipStatsFav', { n: favCount });
+    $('#clipViz').innerHTML = vizClip(counts, notes.length);
+
+    function fbtn(f, label) {
+      var on = clipFilter === f;
+      return '<button type="button" class="fchip' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-filter="' + f + '">' + esc(label) + '</button>';
+    }
+    var fc = fbtn('all', T('clipFilterAll', { n: notes.length })) + fbtn('fav', T('clipFilterFav', { n: favCount }));
+    CATS.forEach(function (c) { fc += fbtn(c.k, c.emoji + ' ' + T(c.lab) + ' ' + counts[c.k]); });
+    $('#clipFilters').innerHTML = fc;
+
+    var list = notes.filter(function (n) {
+      if (clipFilter === 'all') return true;
+      if (clipFilter === 'fav') return !!n.fav;
+      return n.cat === clipFilter;
+    });
+    list.sort(function (a, b) {
+      return ((b.fav ? 1 : 0) - (a.fav ? 1 : 0)) || ((a.done ? 1 : 0) - (b.done ? 1 : 0)) || ((b.createdAt || 0) - (a.createdAt || 0));
+    });
+    $('#clipList').innerHTML = list.map(noteHtml).join('');
+    var empty = $('#clipEmpty');
+    empty.hidden = list.length > 0;
+    if (!list.length) {
+      var none = notes.length === 0;
+      $('#clipEmptyTitle').textContent = T(none ? 'clipEmptyTitle' : 'clipNoMatch');
+      var d = $('#clipEmptyDesc');
+      d.textContent = none ? T('clipEmptyDesc') : '';
+      d.hidden = !none;
+    }
+  }
+
+  function onClipAdd() {
+    var ta = $('#clipInput'); if (!ta) return;
+    var text = ta.value.replace(/\s+/g, ' ').trim();
+    if (!text) { try { ta.focus(); } catch (e) {} return; }
+    var n = makeNote(text, Date.now(), null);
+    notes.push(n); saveNote(n);
+    ta.value = '';
+    if (clipFilter !== 'all') {
+      var visible = clipFilter === 'fav' ? n.fav : n.cat === clipFilter;
+      if (!visible) { clipFilter = 'all'; ssSet('io.clip.filter', 'all'); }
+    }
+    renderClip();
+    var li = $('#clipList .note-item[data-id="' + n.id + '"]');
+    if (li) li.classList.add('flash');
+    var c = catOf(n.cat);
+    toast(T('clipAdded', { cat: c.emoji + ' ' + T(c.lab) }));
+    try { ta.focus(); } catch (e) {}
+  }
+
+  function deleteNote(id) {
+    var idx = -1;
+    for (var i = 0; i < notes.length; i++) if (notes[i].id === id) { idx = i; break; }
+    if (idx < 0) return;
+    if (undoTimer) { clearInterval(undoTimer); undoTimer = null; }
+    pendingUndo = { note: notes[idx] };
+    notes.splice(idx, 1);
+    lsDel('io.note.' + id);
+    renderClip();
+    showUndo();
+  }
+  function showUndo() {
+    $('#undoBar').hidden = false;
+    $('#undoText').textContent = T('clipDeleted');
+    undoEnd = Date.now() + 6000;
+    updateUndo();
+    if (undoTimer) clearInterval(undoTimer);
+    undoTimer = setInterval(updateUndo, 100);
+  }
+  function updateUndo() {
+    var left = Math.max(0, undoEnd - Date.now());
+    $('#undoSec').textContent = String(Math.ceil(left / 1000));
+    $('#undoProg').style.width = (left / 6000 * 100).toFixed(1) + '%';
+    if (left <= 0) {
+      if (undoTimer) { clearInterval(undoTimer); undoTimer = null; }
+      pendingUndo = null;
+      $('#undoBar').hidden = true;
+    }
+  }
+  function undoDelete() {
+    if (!pendingUndo) return;
+    var n = pendingUndo.note; pendingUndo = null;
+    if (undoTimer) { clearInterval(undoTimer); undoTimer = null; }
+    $('#undoBar').hidden = true;
+    notes.push(n); saveNote(n);
+    renderClip();
+    toast(T('clipRestored'));
+  }
+
+  /* ---------- JSON 백업·복원 ---------- */
+  function buildBackup() {
+    return {
+      app: 'info-organizer', version: 1, exportedAt: new Date().toISOString(),
+      notes: notes.map(function (n) {
+        var o = { id: n.id, text: n.text, cat: n.cat, fav: !!n.fav, done: !!n.done, createdAt: n.createdAt || 0 };
+        if (n.sample) { o.sample = 1; o.seedIdx = n.seedIdx; }
+        return o;
+      })
+    };
+  }
+  function parseBackup(text) {
+    var data;
+    try { data = JSON.parse(String(text || '')); } catch (e) { return null; }
+    var arr = null;
+    if (Array.isArray(data)) arr = data;
+    else if (data && typeof data === 'object' && Array.isArray(data.notes)) arr = data.notes;
+    if (!arr || arr.length > 500) return null;
+    var out = [], seen = {};
+    for (var i = 0; i < arr.length; i++) {
+      var o = arr[i];
+      if (!o || typeof o !== 'object' || typeof o.text !== 'string') continue;
+      var t = o.text.replace(/\s+/g, ' ').trim().slice(0, 500);
+      if (!t) continue;
+      var id = (typeof o.id === 'string' && /^[A-Za-z0-9_-]{3,40}$/.test(o.id)) ? o.id : genId();
+      if (seen[id]) id = genId();
+      seen[id] = 1;
+      out.push({
+        id: id, text: t,
+        cat: ['todo', 'money', 'study', 'etc'].indexOf(o.cat) >= 0 ? o.cat : E.classifyNote(t).cat,
+        fav: !!o.fav, done: !!o.done,
+        createdAt: (typeof o.createdAt === 'number' && isFinite(o.createdAt)) ? o.createdAt : Date.now(),
+        sample: o.sample ? 1 : 0,
+        seedIdx: (typeof o.seedIdx === 'number' && o.seedIdx >= 0 && o.seedIdx < 16) ? o.seedIdx : null
+      });
+    }
+    return out;
+  }
+  function downloadBlob(name, text) {
+    try {
+      var blob = new Blob([text], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} if (a.parentNode) a.parentNode.removeChild(a); }, 900);
+      return true;
+    } catch (e) { return false; }
+  }
+  function applyImport(list) {
+    try {
+      for (var i = localStorage.length - 1; i >= 0; i--) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('io.note.') === 0) localStorage.removeItem(k);
+      }
+    } catch (e) {}
+    notes = list.slice();
+    notes.forEach(saveNote);
+    lsSet('io.seeded', '1');
+    pendingUndo = null;
+    if (undoTimer) { clearInterval(undoTimer); undoTimer = null; }
+    $('#undoBar').hidden = true;
+    closeModal();
+    renderClip();
+    toast(T('clipImportDone', { n: notes.length }));
+  }
+  function prepareImport(text) {
+    var msg = $('#bkMsg'), cf = $('#bkConfirm');
+    if (!msg || !cf) return;
+    cf.hidden = true; cf.innerHTML = '';
+    var parsed = parseBackup(text);
+    if (parsed === null) { msg.innerHTML = '<p class="bkerr">' + esc(T('clipImportBad')) + '</p>'; return; }
+    if (!parsed.length) { msg.innerHTML = '<p class="bkerr">' + esc(T('clipImportEmpty')) + '</p>'; return; }
+    msg.innerHTML = '';
+    cf.innerHTML = '<p>' + esc(T('clipImportConfirm', { n: parsed.length, m: notes.length })) + '</p>' +
+      '<div class="bsec"><button type="button" class="btn primary" id="bkOk">' + esc(T('clipImportOk')) + '</button>' +
+      '<button type="button" class="btn ghost" id="bkNo">' + esc(T('clipCancel')) + '</button></div>';
+    cf.hidden = false;
+    $('#bkOk').addEventListener('click', function () { applyImport(parsed); });
+    $('#bkNo').addEventListener('click', function () { cf.hidden = true; cf.innerHTML = ''; });
+  }
+  function openBackupModal() {
+    openModal(T('clipBackupTitle'),
+      '<p class="note">' + esc(T('clipBackupNote')) + '</p>' +
+      '<div class="bsec">' +
+      '<button type="button" class="btn primary" id="bkExport"><span aria-hidden="true">⬇️</span><span>' + esc(T('clipExport')) + '</span></button>' +
+      '<button type="button" class="btn ghost" id="bkCopy"><span aria-hidden="true">📋</span><span>' + esc(MINI ? T('clipShowJson') : T('clipCopyJson')) + '</span></button>' +
+      '</div>' +
+      '<h3 class="h3">' + esc(T('clipImportTitle')) + '</h3>' +
+      '<div class="bsec">' +
+      '<label class="btn ghost filelabel" for="bkFile"><span aria-hidden="true">📂</span><span>' + esc(T('clipPickFile')) + '</span>' +
+      '<input type="file" id="bkFile" accept=".json,application/json"></label>' +
+      '<span class="meta" id="bkFileName"></span></div>' +
+      '<textarea id="bkPaste" class="ta bkta" rows="3" placeholder="' + esc(T('clipPastePh')) + '"></textarea>' +
+      '<div class="bsec"><button type="button" class="btn primary" id="bkImport"><span aria-hidden="true">📥</span><span>' + esc(T('clipImportBtn')) + '</span></button></div>' +
+      '<div id="bkMsg"></div><div id="bkConfirm" class="bkconfirm" hidden></div>');
+
+    $('#bkExport').addEventListener('click', function () {
+      if (!notes.length) { toast(T('clipNothingExport')); return; }
+      var text = JSON.stringify(buildBackup(), null, 2);
+      var d = new Date();
+      var name = 'info-clipper-backup-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.json';
+      if (downloadBlob(name, text)) toast(T('clipExportDone'));
+      else copyText(text, function (ok) { toast(ok ? T('clipJsonCopied') : T('aiCopyFail')); });
+    });
+    $('#bkCopy').addEventListener('click', function () {
+      if (!notes.length) { toast(T('clipNothingExport')); return; }
+      var text = JSON.stringify(buildBackup(), null, 2);
+      copyText(text, function (ok) {
+        if (ok) { toast(T('clipJsonCopied')); return; }
+        if (MINI) openSelectable(T('clipShowJson'), text);
+        else { toast(T('aiCopyFail')); openSelectable(T('clipCopyJson'), text); }
+      });
+    });
+    $('#bkFile').addEventListener('change', function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      $('#bkFileName').textContent = f.name || 'backup.json';
+      if (f.size > 1024 * 1024) { $('#bkMsg').innerHTML = '<p class="bkerr">' + esc(T('clipImportBad')) + '</p>'; return; }
+      var rd = new FileReader();
+      rd.onload = function () { $('#bkPaste').value = String(rd.result || ''); };
+      rd.readAsText(f);
+    });
+    $('#bkImport').addEventListener('click', function () { prepareImport($('#bkPaste').value); });
+  }
+
+  /* ---------------- 언어 전환 시 예시 데이터 번역 ---------------- */
+  function translateSampleContent(prev, l) {
+    var t = lsGet('io.comp.text', '');
+    var trimmed = t.replace(/\s+/g, ' ').trim();
+    if (trimmed) {
+      for (var ai = 0; ai < LANGS.length; ai++) {
+        var ex = I.EXAMPLES[LANGS[ai]];
+        for (var ki = 0; ki < 2; ki++) {
+          var kind = ki === 0 ? 'grant' : 'lease';
+          if (trimmed === ex[kind].replace(/\s+/g, ' ').trim() && l !== LANGS[ai]) {
+            lsSet('io.comp.text', I.EXAMPLES[l][kind]);
+          }
+        }
+      }
+    }
+    if (cmp.preset) {
+      var pd = presetData(cmp.preset);
+      cmp.opts = pd.opts; cmp.weights = pd.weights;
+      saveCmpOpts();
+    }
+    var seeds = I.SEED_NOTES[l] || I.SEED_NOTES.ko;
+    notes.forEach(function (n) {
+      if (n.sample && n.seedIdx != null && seeds[n.seedIdx]) {
+        n.text = seeds[n.seedIdx];
+        n.cat = E.classifyNote(n.text).cat;
+        saveNote(n);
+      }
+    });
+  }
+
+  function openLangModal() {
+    var html = '<div class="langlist">';
+    LANGS.forEach(function (l) {
+      html += '<button type="button" class="langopt' + (l === state.lang ? ' on' : '') + '" data-lang="' + l + '"><b>' + esc(I.LANG_NAME[l]) + '</b><span>' + esc(I.LANG_SHORT[l]) + '</span></button>';
+    });
+    html += '</div>';
+    openModal(T('langTitle'), html);
+    $$('#modalBody .langopt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-lang');
+        closeModal();
+        setLang(l);
+      });
+    });
+  }
+
+  function setLang(l) {
+    if (LANGS.indexOf(l) < 0 || l === state.lang) return;
+    var prev = state.lang;
+    state.lang = l;
+    lsSet('io.lang', l);
+    translateSampleContent(prev, l);
+    applyStatic();
+    var ta = $('#compText');
+    if (ta) { ta.value = lsGet('io.comp.text', ''); runCompress(); }
+    renderCmpCards(); renderWeights(); computeCmp();
+    renderClip();
+    if (!$('#undoBar').hidden) $('#undoText').textContent = T('clipDeleted');
+  }
+
+  /* ---------------- 탭 ---------------- */
+  function switchTab(tab) {
+    if (['comp', 'cmp', 'clip'].indexOf(tab) < 0) tab = 'comp';
+    state.tab = tab;
+    ssSet('io.tab', tab);
+    $$('.tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === tab;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    ['comp', 'cmp', 'clip'].forEach(function (t) { $('#panel-' + t).hidden = (t !== tab); });
+  }
+
+  /* ---------------- 이벤트 연결 ---------------- */
+  function bindEvents() {
+    $('#themeBtn').addEventListener('click', toggleTheme);
+    $('#langBtn').addEventListener('click', openLangModal);
+    $('#modalClose').addEventListener('click', closeModal);
+    $('#modalBack').addEventListener('click', closeModal);
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && !$('#modal').hidden) closeModal();
+    });
+
+    $$('.tab').forEach(function (b) { b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); }); });
+
+    /* 3줄 압축 */
+    $('#exGrant').addEventListener('click', function () { loadCompExample('grant'); });
+    $('#exLease').addEventListener('click', function () { loadCompExample('lease'); });
+    $('#compText').addEventListener('input', function () {
+      lsSet('io.comp.text', this.value);
+      $('#compMeta').textContent = T('compChars', { n: this.value.length }) + (this.value.length > 12000 ? ' · ' + T('compTruncated') : '');
+      if (compTimer) clearTimeout(compTimer);
+      compTimer = setTimeout(runCompress, 180);
+    });
+    $('#compRun').addEventListener('click', function () { if (compTimer) clearTimeout(compTimer); runCompress(); });
+    $('#compClear').addEventListener('click', function () {
+      var ta = $('#compText'); ta.value = ''; lsSet('io.comp.text', ''); runCompress(); try { ta.focus(); } catch (e) {}
+    });
+    $('#compActions').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.chk') : null;
+      if (!btn) return;
+      var li = btn.closest('.act'); if (!li) return;
+      var i = parseInt(li.getAttribute('data-i'), 10);
+      var on = btn.getAttribute('aria-checked') !== 'true';
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      li.classList.toggle('done', on);
+      var arr = readChecks(compCheckKey);
+      var pos = arr.indexOf(i);
+      if (on && pos < 0) arr.push(i);
+      if (!on && pos >= 0) arr.splice(pos, 1);
+      lsSet(compCheckKey, JSON.stringify(arr));
+    });
+    var aiCopy = $('#aiCopy');
+    if (aiCopy) {
+      aiCopy.addEventListener('click', function () {
+        var text = buildPrompt();
+        copyText(text, function (ok) {
+          if (ok) { toast(T('aiCopied'), 3200); }
+          else {
+            toast(T('aiCopyFail'), 3600);
+            openSelectable(T('aiBtn'), text);
+          }
+        });
+      });
+    }
+
+    /* A vs B 비교 */
+    $('#cmpExStay').addEventListener('click', function () { loadPreset('stay'); });
+    $('#cmpExAcad').addEventListener('click', function () { loadPreset('academy'); });
+    $('#cmpNew').addEventListener('click', newCompare);
+    $('#cmpAdd').addEventListener('click', function () {
+      if (cmp.opts.length >= 4) return;
+      cmp.opts.push(blankOpt());
+      cmp.preset = '';
+      saveCmpOpts(); renderCmpCards(); computeCmp();
+      var cards = $$('#cmpOpts .optcard');
+      var last = cards[cards.length - 1];
+      if (last) { var inp = last.querySelector('input[data-f="name"]'); if (inp) try { inp.focus(); } catch (e) {} }
+    });
+    $('#cmpOpts').addEventListener('input', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-f]') : null;
+      if (!el) return;
+      var card = el.closest('.optcard'); if (!card) return;
+      var i = parseInt(card.getAttribute('data-i'), 10);
+      var f = el.getAttribute('data-f');
+      if (!cmp.opts[i] || CMP_FIELDS.indexOf(f) < 0) return;
+      cmp.opts[i][f] = el.value;
+      if (cmp.preset) { cmp.preset = ''; lsSet('io.cmp.preset', ''); }
+      saveCmpOpts();
+      computeCmp();
+    });
+    $('#cmpOpts').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.delopt') : null;
+      if (!btn) return;
+      var i = parseInt(btn.getAttribute('data-del'), 10);
+      if (!(i >= 0) || cmp.opts.length <= 2) return;
+      cmp.opts.splice(i, 1);
+      cmp.preset = '';
+      saveCmpOpts(); renderCmpCards(); computeCmp();
+    });
+    $('#cmpWeights').addEventListener('input', function (e) {
+      var el = e.target; if (!el || el.type !== 'range') return;
+      var row = el.closest('.wrow'); if (!row) return;
+      var i = parseInt(row.getAttribute('data-w'), 10);
+      var v = Math.max(0, Math.min(5, Math.round(Number(el.value) || 0)));
+      cmp.weights[i] = v;
+      var out = row.querySelector('.wval'); if (out) out.textContent = String(v);
+      if (cmp.preset) { cmp.preset = ''; lsSet('io.cmp.preset', ''); }
+      saveCmpOpts();
+      computeCmp();
+    });
+
+    /* 클리퍼 */
+    $('#clipAddBtn').addEventListener('click', onClipAdd);
+    $('#clipInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); onClipAdd(); }
+    });
+    $('#clipFilters').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.fchip') : null; if (!b) return;
+      var f = b.getAttribute('data-filter');
+      if (['all', 'fav', 'todo', 'money', 'study', 'etc'].indexOf(f) < 0) return;
+      clipFilter = f; ssSet('io.clip.filter', f); renderClip();
+    });
+    $('#clipList').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button') : null;
+      if (!btn) return;
+      var li = btn.closest('.note-item'); if (!li) return;
+      var n = findNote(li.getAttribute('data-id')); if (!n) return;
+      if (btn.classList.contains('nchk')) { n.done = !n.done; saveNote(n); renderClip(); }
+      else if (btn.classList.contains('star')) { n.fav = !n.fav; saveNote(n); renderClip(); toast(T(n.fav ? 'clipPinned' : 'clipUnpinned')); }
+      else if (btn.classList.contains('del')) { deleteNote(n.id); }
+    });
+    $('#clipList').addEventListener('change', function (e) {
+      var sel = e.target.closest ? e.target.closest('select.catsel') : null;
+      if (!sel) return;
+      var li = sel.closest('.note-item'); if (!li) return;
+      var n = findNote(li.getAttribute('data-id')); if (!n) return;
+      var v = sel.value;
+      if (['todo', 'money', 'study', 'etc'].indexOf(v) < 0) return;
+      n.cat = v; saveNote(n); renderClip();
+    });
+    $('#clipBackupBtn').addEventListener('click', openBackupModal);
+    $('#undoBtn').addEventListener('click', undoDelete);
+  }
+
+  /* ---------------- 시작 ---------------- */
+  function boot() {
+    state.lang = detectLang();
+    state.theme = detectTheme();
+    applyTheme();
+    bindEvents();
+    initComp();
+    if (!lsGet('io.cmp.init', '')) {
+      lsSet('io.cmp.init', '1');
+      var pd = presetData('stay');
+      cmp.opts = pd.opts; cmp.weights = pd.weights; cmp.preset = 'stay';
+      saveCmpOpts();
+    } else {
+      loadCmpFromStorage();
+    }
+    renderCmpCards(); renderWeights(); computeCmp();
+    initClip();
+    applyStatic();
+    switchTab(ssGet('io.tab', 'comp') || 'comp');
+    /* 테스트용 읽기 전용 핸들 (개인정보 없음) */
+    window.__IO = {
+      state: state, analyze: E.analyzeText, compare: function () { return E.analyzeCompare(cmp.opts, cmp.weights); },
+      notes: function () { return notes.slice(); }, cmp: cmp
+    };
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  window.__IOCopy = function(text, cb){
+    function fallback(){
+      var ok = false;
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      }catch(e){ ok = false; }
+      cb(ok);
+    }
+    try{
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ cb(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  };
+})();
+</script>
+<script>
+/* 공개 웹 PWA 도우미 — 같은 출처의 sw.js만 등록한다. 외부 요청 0 · 개인정보 0 */
+(function () {
+  'use strict';
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    var proto = location.protocol;
+    var host = location.hostname;
+    if (proto !== 'https:' && host !== 'localhost' && host !== '127.0.0.1') return;
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+    });
+  } catch (e) {}
+})();
+
+</script>
+</body>
+</html>

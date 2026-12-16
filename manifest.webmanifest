@@ -1,0 +1,19 @@
+{
+ "name": "정보 압축 클리퍼 — 3줄 압축·비교·클리퍼",
+ "short_name": "정보 압축",
+ "description": "긴 공고·계약서를 핵심 3줄·할 일·함정으로 쪼개고, A vs B 비교 보드와 3초 링크·메모 클리퍼까지 한 화면에. 4개국어, 로그인·서버 없음.",
+ "lang": "ko",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#F3EEE3",
+ "theme_color": "#1C2333",
+ "categories": ["productivity", "utilities"],
+ "icons": [
+  { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ]
+}
