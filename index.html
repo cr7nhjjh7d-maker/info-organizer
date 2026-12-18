@@ -547,11 +547,15 @@ table.cmptable { width: 100%; border-collapse: collapse; table-layout: fixed; }
   .app { padding-left: 10px; padding-right: 10px; }
   .wlab { min-width: 64px; font-size: 12px; }
 }
+
+/* ---------- 익명 의견 폼 (2026-12-18) ---------- */
+.feedback { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 18px 2px 0; text-align: center; }
+.feedback .btn-feedback { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 16px;
+  border-radius: 12px; border: 1px solid var(--line, #DDD); background: var(--panel, #FFF); color: var(--ink, #111);
+  font: inherit; font-size: 13.5px; font-weight: 800; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.feedback .btn-feedback:active { transform: scale(.98); }
+.feedback-note { margin: 0; font-size: 11.5px; color: var(--ink3, #8A8F9E); line-height: 1.55; }
 </style>
-
-
-
-
 <!--PU-HEAD-->
 <style id="pu-css">
 /* ============================================================
@@ -1139,6 +1143,10 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       </div>
     </section>
   </main>
+  <div class="feedback" id="feedbackBox">
+    <a class="btn-feedback" id="btnFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfISkYAEimNlbCA4TD4obwJm9DSZo6m7qgOWdR3Gsrrl9YixQ/viewform" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n-aria="feedbackAria"><span aria-hidden="true">💬</span><span data-i18n="feedbackBtn">의견 보내기</span></a>
+    <p class="feedback-note" data-i18n="feedbackNote">익명 Google 폼 · 로그인·이메일 수집 없음</p>
+  </div>
 
   <footer class="foot">
     <p data-i18n="footNote">로그인·서버 없음 · 모든 내용은 이 기기에만 저장 · 개인정보 0</p>
@@ -1176,6 +1184,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
   var STR = {};
 
   STR.ko = {
+      feedbackBtn: '의견 보내기', feedbackNote: '익명 Google 폼 · 로그인·이메일 수집 없음', feedbackAria: '익명 Google 폼으로 의견 보내기(새 탭에서 열립니다)',
     appName: '정보 압축 클리퍼',
     tagline: '3줄 압축 · A vs B 비교 · 3초 클리퍼',
     langLabel: '언어',
@@ -1351,6 +1360,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
   };
 
   STR.en = {
+      feedbackBtn: 'Send feedback', feedbackNote: 'Anonymous Google Form · no login or email collected', feedbackAria: 'Send feedback through an anonymous Google Form (opens in a new tab)',
     appName: 'Info Clipper',
     tagline: '3-line digest · A vs B board · 3-sec clipper',
     langLabel: 'Language',
@@ -1526,6 +1536,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
   };
 
   STR.ja = {
+      feedbackBtn: 'ご意見を送る', feedbackNote: '匿名の Google フォーム · ログイン・メール収集なし', feedbackAria: '匿名の Google フォームでご意見を送る（新しいタブで開きます）',
     appName: '情報クリッパー',
     tagline: '長文を3行に · A vs B 比較 · 3秒クリップ',
     langLabel: '言語',
@@ -1701,6 +1712,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
   };
 
   STR.zh = {
+      feedbackBtn: '发送意见', feedbackNote: '匿名 Google 表单 · 不收集登录信息或邮箱', feedbackAria: '通过匿名 Google 表单发送意见（在新标签页打开）',
     appName: '信息压缩夹',
     tagline: '长文压3行 · A/B 对比 · 3秒剪藏',
     langLabel: '语言',
@@ -3630,10 +3642,6 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 })();
 
 </script>
-
-
-
-
 <!--PU-BODY-->
 <script id="pu-js">
 window.PU_CFG={"app": "io", "hide": ["#langBtn", "#themeBtn"], "note": {"ko": "요약·함정 탐지는 보조 도구이며 원문의 단서 조항을 대체하지 않습니다. 계약·신청 전 반드시 원문을 직접 확인하세요.", "en": "Summaries and trap detection are helper tools and do not replace the original clause wording. Always read the original text directly before signing or applying.", "ja": "要約・罠の検出は補助ツールであり、原文の但し書き条項に代わるものではありません。契約・申請前に必ず原文をご確認ください。", "zh": "摘要·陷阱检测仅为辅助工具，不能替代原文中的但书条款。签约·申请前请务必直接核对原文。"}};
