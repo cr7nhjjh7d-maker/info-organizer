@@ -1,6 +1,6 @@
 /* Service Worker — 정보 압축 클리퍼 (같은 출처 정적 파일만 캐시, 외부 요청 없음) */
 'use strict';
-var VERSION = 'io-pwa-20261216a';
+var VERSION = 'io-pwa-20261219a';
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './og-image.png'];
 
 self.addEventListener('install', function (e) {
